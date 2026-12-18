@@ -156,6 +156,17 @@
 - The same memory-card image loads in the reference (Dolphin, mirror
   `tools/gc-reference/dolphin_frames.sh`): the card format matches.
 
+## Leads (not yet checked)
+
+- Boot arena: the game's own report says `Arena : 0x8035cfa0 - 0x817f47c0` here
+  and `- 0x817f47a0` in the reference (Dolphin): the host places the FST, and
+  so the arena's top, 0x20 higher (the host aligns `0x81800000 - FST max`
+  down to 32 bytes; the reference matches `0x817FFFF4 - FST max` aligned
+  down). Heap layouts shift with it (the font archive mounts 0x60 apart).
+- The game reports `StateConvert.cpp(827): Failed to set texture in
+  GEOSetTexture()` (about 11 s in, then now and then); whether the reference
+  prints it too is open (its console log stopped after the SDK banners).
+
 ## Next
 
 1. On into the first days. The three modules, by their own strings: `wlp1`
