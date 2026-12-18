@@ -164,6 +164,10 @@
   the reference. Route 2 still replays to 26,000 fields; `wlp2` still links at
   the scene slot. The font archive now mounts at `0x8100DE80`; the reference
   mounts it at `0x8100DF00`, so another allocation still differs by 0x80.
+  The FST rule differs between apploader builds (Sunshine's 2002 apploader
+  leaves out the 12 bytes; its arena already matched), so the robust fix for
+  every host of this family is to run the disc's own apploader at boot, as the
+  reference does, rather than reproduce its result per game.
 - The game reports `StateConvert.cpp(827): Failed to set texture in
   GEOSetTexture()` (about 11 s in, then now and then); whether the reference
   prints it too is open (its console log stopped after the SDK banners).
