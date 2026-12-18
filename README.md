@@ -21,8 +21,9 @@ host of the [Super Mario Sunshine port](https://github.com/thebabyhippo303/SMS-G
 
 **Bring-up, day one: playable, from boot through the intro to the first
 morning on the farm, natively.**
-`docs/STATUS.md` has the exact state. Text needs Eye of Providence with
-`8d5b4ef` (TMEM preloads).
+`docs/STATUS.md` has the exact state. Needs Eye of Providence with
+`8d5b4ef` and `09f3cde` (TMEM preloads: the text) and `ffd4dc9` (the
+see-through fade).
 
 ![The first morning](docs/screenshots/farm-morning.png)
 ![In the farmhouse](docs/screenshots/first-morning.png)

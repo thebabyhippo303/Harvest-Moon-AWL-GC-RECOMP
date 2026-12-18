@@ -127,19 +127,19 @@
   walking (the camera follows), the door, outside at dawn with the puppy in its
   doghouse (`docs/screenshots/farm-morning.png`). No stop from boot to here.
 
-## Open: the see-through fade
+## The see-through fade (fixed)
 
 - When a building stands between the camera and the player the game fades it
-  (reviews: "the houses smoothly fade transparent"). Here it shows as a
-  screen-aligned checkerboard of 40-pixel cells, half the building and half the
-  scene behind (`docs/screenshots/see-through-bug.png`).
-- Every object draw in that scene carries an indirect stage: map 1 is a 16x16
-  IA8 texture (`00A5A960`), read with texcoord 0 at a quarter scale (texcoord 0
-  scale 128), offsetting TEV stage 1's lookup of the object's texture through
-  indirect matrix 0 (`0.5` diagonal, scale field 12) with ST bias; alpha test
-  greater than 127 on `TEXA x KONST alpha`. Eye of Providence's coordinate and
-  offset arithmetic for it follows the hardware rules on paper; next, the 16x16
-  texture's contents and how the fade value reaches the alpha test.
+  with a screen-door dissolve: four 16x16 I4 masks (dots, checker, denser
+  grids) on texcoord 1, projected from position onto the screen, with the
+  coordinate's scale register set by hand to 640x448, so the mask repeats
+  every 16 pixels. Eye of Providence ignored a hand-set coordinate scale
+  outside indirect texturing and stretched the mask once over the screen
+  (40-pixel blocks). Fixed in Eye of Providence `ffd4dc9`: the building now
+  fades finely and the player shows through
+  (`docs/screenshots/see-through-fade.png`). Found by elimination (the
+  indirect offsets, the VI timing and frame pacing ruled out) and the
+  renderer's texture dump.
 - The game's sea (the opening beach) also depends on its indirect stage: with
   the offsets forced to zero (renderer probe) it turns white.
 - Route replays are exact while the renderer's shader cache is warm; with a cold
@@ -151,7 +151,7 @@
 ## Next
 
 1. On into the first day; `wlp0` and any other placements as the host names
-   them. An Eye of Providence release with `8d5b4ef`, `b6b670d` and `09f3cde`
-   for the README's run instructions.
+   them. An Eye of Providence release with `8d5b4ef`, `b6b670d`, `09f3cde`
+   and `ffd4dc9` for the README's run instructions.
 2. The AX command lists this game sends (the host's AX path comes from
    Beyblade, where MusyX drives AX).
