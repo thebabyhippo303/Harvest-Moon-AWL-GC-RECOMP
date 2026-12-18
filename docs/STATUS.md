@@ -129,6 +129,9 @@
 - The barn interior (a `wlp2` scene: chalkboard, trough, the cow) loads and
   draws (`docs/screenshots/barn.png`); off the farm: the river path, the bridge,
   villagers walking about. Still no stop.
+- Sleeping: the bedside menu saves to the card at bedtime (diary 2 written),
+  a sleep before evening is a nap to 6 PM, and sleeping on runs the clock
+  through the night to 7 AM with the room's lighting following the hour.
 
 ## The see-through fade (fixed)
 
