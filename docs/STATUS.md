@@ -156,6 +156,16 @@
 - The same memory-card image loads in the reference (Dolphin, mirror
   `tools/gc-reference/dolphin_frames.sh`): the card format matches.
 
+## The intro against the reference
+
+- The whole intro, scene by scene, against the reference (Dolphin headless,
+  mirror `tools/gc-reference/dolphin_frames.sh`, New Game by A presses with
+  the day-1 card) and against route 2 replayed here: the same scenes in the
+  same order (beach, arrival, barn, tool shelf, food storage, chicken coop,
+  the puppy and its naming, the house), the same lighting and colours, and
+  the highlighted words drawn blue in both. (With an empty card the reference
+  asks to create a system file first, the loop seen here on the first boot.)
+
 ## Leads (not yet checked)
 
 - Boot arena (fixed): the host placed the FST, and so the arena's top, 0x20
