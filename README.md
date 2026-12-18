@@ -19,9 +19,10 @@ host of the [Super Mario Sunshine port](https://github.com/thebabyhippo303/SMS-G
 
 ## Status
 
-**Bring-up, day one: the title screen runs natively.** `docs/STATUS.md` has
-the exact state.
+**Bring-up, day one: in-game on the farm, natively.** Text is still garbled.
+`docs/STATUS.md` has the exact state.
 
+![On the farm](docs/screenshots/farm.png)
 ![Title screen](docs/screenshots/title.png)
 
 - Disc intake: `GYWEE9` rev 0, `main.dol` SHA-256 `4f2fea4d…b919`, one main

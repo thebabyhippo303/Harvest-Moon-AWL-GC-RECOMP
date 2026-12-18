@@ -71,6 +71,14 @@
   palettes, deferral and GPU decode were ruled out. Open: where the font comes
   from and why the game draws text from memory it has reused.
 
+## In-game (laptop, Agent OS desktop, live)
+
+- Start, the menu's second choice, then A through the dialogs: the opening
+  scene on a beach (`docs/screenshots/opening-beach.png`), then **the farm**:
+  the player and Takakura at the fence by the grass field, water trough and
+  buildings (`docs/screenshots/farm.png`), all drawn through Eye of
+  Providence, no stop. `wlp2` and `wlp0` have not linked yet.
+
 ## Next
 
 1. The garbled menu text and the pink patch; then New Game (where `wlp2` and
