@@ -3,6 +3,13 @@
   "target": "gc",
   "id": "GYWEE9",
   "options": {
-    "gx_profile": "dgx.json"
+    "gx_profile": "dgx.json",
+    "images": [
+      {
+        "member": "wlp1.rel",
+        "profile": "rel-wlp1-profile.json",
+        "prefix": "rel2_"
+      }
+    ]
   }
 }

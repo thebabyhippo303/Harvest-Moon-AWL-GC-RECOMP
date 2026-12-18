@@ -7,10 +7,14 @@
 #
 #   scripts/make_core.sh /path/to/game.iso
 #
-# One lift, one module: main.dol (this game links no REL modules). The
-# Direct GX profile (lift/dgx.json) was produced by the lifter's
-# dgx_game.py, which proved this game's GXBegin word for word against
-# Beyblade VForce's (the same 2002 SDK build; vertex count in r31).
+# One lift, one module: main.dol plus the game's REL modules, taken from the
+# disc by the lifter's "images" option (lift/lift-profile.json). Each REL is
+# lifted for the base and BSS the game links it at (OSLink, read from guest
+# RAM: the host stops and names the address of a module with no lifted core)
+# and linked into the same .so with its symbols prefixed (rel2_ ...); the host
+# selects them with --rel-image ID:BASE:BSS:PREFIX (scripts/run.sh). The
+# Direct GX profile (lift/dgx.json) was checked by the lifter's dgx_game.py
+# against Dragon Ball Z: Sagas (the same 2003 SDK GXBegin).
 #
 # The core is compiled at -O2 (HM_OPT=O0..O3 overrides; the lifter's own
 # default is O0, a debugging build).
