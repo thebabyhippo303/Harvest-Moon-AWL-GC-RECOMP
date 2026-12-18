@@ -19,10 +19,13 @@ host of the [Super Mario Sunshine port](https://github.com/thebabyhippo303/SMS-G
 
 ## Status
 
-**Bring-up, day one: in-game on the farm, natively, text readable.**
+**Bring-up, day one: playable, from boot through the intro to the first
+morning on the farm, natively.**
 `docs/STATUS.md` has the exact state. Text needs Eye of Providence with
 `8d5b4ef` (TMEM preloads).
 
+![The first morning](docs/screenshots/farm-morning.png)
+![In the farmhouse](docs/screenshots/first-morning.png)
 ![Takakura on the farm](docs/screenshots/takakura-dialog.png)
 ![On the farm](docs/screenshots/farm.png)
 ![Title screen](docs/screenshots/title.png)

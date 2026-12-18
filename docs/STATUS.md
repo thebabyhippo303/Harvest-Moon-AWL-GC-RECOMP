@@ -122,6 +122,10 @@
   needs, at the font's TMEM offset); the first snapshot fix could not serve
   that and the renderer stopped. Eye of Providence `09f3cde` models TMEM
   itself (1 MiB); its 69 tests pass with today's three commits.
+- Then "A few days later...": **the first morning, in control**: the
+  farmhouse with the HUD and clock (`docs/screenshots/first-morning.png`),
+  walking (the camera follows), the door, outside at dawn with the puppy in its
+  doghouse (`docs/screenshots/farm-morning.png`). No stop from boot to here.
 
 ## Next
 
