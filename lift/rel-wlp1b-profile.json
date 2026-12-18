@@ -1,0 +1,16 @@
+{
+ "schema": 1,
+ "target": "gc",
+ "id": "GYWR2B",
+ "options": {
+  "rel_base": "0x8097CE40",
+  "rel_bss": "0x809E6AE0",
+  "gx_profile": "dgx-rel.json",
+  "rel_imports": [
+   {
+    "file": "wlp2.rel",
+    "base": "0x809EB5E0"
+   }
+  ]
+ }
+}

@@ -52,8 +52,10 @@ fi
 [ -n "${EOP_LIB:-}" ] && [ -f "$EOP_LIB" ] || { echo "run: Eye of Providence is required: run scripts/setup.sh or set EOP_LIB" >&2; exit 1; }
 
 # (no --idle yet: this game's idle loop is found from a profile, then named here)
-# --rel-image: wlp1.rel (module 2) as the game links it (OSLink base and BSS, read from guest RAM at the first boot)
+# --rel-image: wlp1.rel (module 2) at each address the game links it (OSLink base and BSS, read from guest RAM at the
+# stop that named it): at boot, and after the opening (the game loads it wherever its heap has room)
 exec "$HOST" --core "$CORE" \
   --rel-image "2:0x8035CFA0:0x803C6C40:rel2_" \
+  --rel-image "2:0x8097CE40:0x809E6AE0:rel2b_" \
   --disc "$DISC" --eop "$EOP_LIB" \
   --eop-dir "$WORK/eop" --save-dir "$WORK/saves" "$@"

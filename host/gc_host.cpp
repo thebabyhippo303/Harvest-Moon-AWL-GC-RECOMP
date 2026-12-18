@@ -3388,16 +3388,20 @@ size_t core_for_pc(Machine& m, u32 pc) {
                 return false;
             };
             if (here) {
+                // A module the game links at more than one address (Harvest Moon's wlp1 moves with the heap) has one
+                // lifted core per address: the one lifted for where it is linked now runs.
+                const Core* other = nullptr;
                 for (size_t k = 1; k < m.cores.size(); ++k) {
                     const Core& c = m.cores[k];
                     if (c.rel_id != id) continue;
-                    if (c.rel_base != mod || (c.rel_bss && !has_section_at(c.rel_bss))) {
-                        char buf[200];
-                        std::snprintf(buf, sizeof buf, "REL module %u is linked at %08x, its core was lifted for %08x (bss %08x)",
-                                      id, mod, c.rel_base, c.rel_bss);
-                        m.loud_stop(buf, pc);
-                    }
-                    return k;
+                    if (c.rel_base == mod && (!c.rel_bss || has_section_at(c.rel_bss))) return k;
+                    other = &c;
+                }
+                if (other) {
+                    char buf[200];
+                    std::snprintf(buf, sizeof buf, "REL module %u is linked at %08x, its core was lifted for %08x (bss %08x)",
+                                  id, mod, other->rel_base, other->rel_bss);
+                    m.loud_stop(buf, pc);
                 }
                 char buf[120];
                 std::snprintf(buf, sizeof buf, "REL module %u (linked at %08x) has no lifted core", id, mod);
