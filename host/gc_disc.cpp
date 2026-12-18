@@ -191,6 +191,7 @@ bool Disc::write_boot_info(uint8_t* ram, uint32_t ram_size, uint32_t aram_size, 
     constexpr uint32_t kBusHz = 162000000u;  // Flipper bus clock
     constexpr uint32_t kCpuHz = 486000000u;  // Gekko clock (3 x bus)
     uint32_t fst_addr = 0x80000000u + ram_size; // no FST (bare DOL): arena runs to the top
+    uint32_t arena_hi = fst_addr, bi2_addr = 0;
     uint32_t fst_max = 0;
     if (is_disc_) {
         const uint8_t* b = image_.data();
@@ -201,13 +202,17 @@ bool Disc::write_boot_info(uint8_t* ram, uint32_t ram_size, uint32_t aram_size, 
             error = "disc FST does not fit";
             return false;
         }
-        // This disc's apploader (built Sep 16 2003) puts the FST near the top
-        // of RAM: 12 bytes below the end, room for the stated maximum, 32-byte
-        // aligned, and the arena ends just below it (the game's boot report
-        // reads "Arena : ... - 0x817f47a0", as on the reference). Apploaders
-        // differ: Super Mario Sunshine's (2002) leaves out the 12 bytes.
-        fst_addr = (0x80000000u + ram_size - 12u - fst_max) & ~31u;
+        // As this disc's apploader (built Sep 16 2003) leaves them, read from the
+        // reference's low memory: the FST at the top of RAM (room for the stated
+        // maximum, 32-byte aligned), bi2 (the 0x2000 bytes at disc 0x440) just
+        // below it, and ArenaHi 12 bytes lower than the FST's own rule gives
+        // (the game reports "Arena : ... - 0x817f47a0"). Apploaders differ:
+        // Super Mario Sunshine's (2002) ends the arena at the FST.
+        fst_addr = (0x80000000u + ram_size - fst_max) & ~31u;
+        arena_hi = (0x80000000u + ram_size - 12u - fst_max) & ~31u;
         std::memcpy(ram + (fst_addr - 0x80000000u), b + fst_offset, fst_size);
+        bi2_addr = fst_addr - 0x2000u;
+        std::memcpy(ram + (bi2_addr - 0x80000000u), b + 0x440, 0x2000);
         std::memcpy(ram, b, 0x20); // disc header: id, maker, disc number, version, streaming
     }
     wr32be(ram + 0x20, 0x0D15EA5Eu); // booted through the boot ROM
@@ -215,11 +220,14 @@ bool Disc::write_boot_info(uint8_t* ram, uint32_t ram_size, uint32_t aram_size, 
     wr32be(ram + 0x28, ram_size);    // physical memory size
     wr32be(ram + 0x2C, 0x10000006u); // console type: development hardware (OSReport goes out over the UART)
     wr32be(ram + 0x30, 0);           // ArenaLo: 0 = the SDK uses the end of the DOL
-    wr32be(ram + 0x34, fst_addr);    // ArenaHi
+    wr32be(ram + 0x34, arena_hi);    // ArenaHi
     wr32be(ram + 0x38, fst_addr);    // FST location
     wr32be(ram + 0x3C, fst_max);     // FST maximum length
     wr32be(ram + 0xCC, 0);           // video mode: NTSC
     wr32be(ram + 0xD0, aram_size);   // ARAM size
+    wr32be(ram + 0xEC, 0x80000000u + ram_size); // top of memory (as the apploader leaves it)
+    wr32be(ram + 0xF0, ram_size);    // simulated memory size
+    wr32be(ram + 0xF4, bi2_addr);    // bi2 (disc 0x440), 0 for a bare DOL
     wr32be(ram + 0xF8, kBusHz);
     wr32be(ram + 0xFC, kCpuHz);
     return true;

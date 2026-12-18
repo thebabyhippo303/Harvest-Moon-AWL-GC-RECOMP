@@ -2088,14 +2088,19 @@ void mmio_write16(Machine& m, u32 addr, u16 v) {
             const u32 count = m.ar_cnt & 0x7FFFFFFFu;
             const bool to_aram = (m.ar_cnt & 0x80000000u) == 0;
             uint8_t* main_ptr = m.ram_ptr(m.ar_mm, count);
-            const u32 a = m.ar_ar & (u32(m.aram.size()) - 1);
+            // ARAM addresses past the 16 MiB on the board go to the expansion port, where nothing is plugged in: writes
+            // are dropped and reads give zeros (as the reference). Wrapping them into ARAM made the SDK's size probe
+            // (__ARChecksize) find a 4 MiB expansion: the game then believed in 20 MiB of ARAM.
+            const u32 a = m.ar_ar & 0x03FFFFE0u;
             static int aram_trace_left = BENV("HM_TRACE_ARAM") ? std::atoi(BENV("HM_TRACE_ARAM")) : 0;
             if (aram_trace_left > 0) { // diagnostics: HM_TRACE_ARAM=N logs the first N ARAM DMAs
                 --aram_trace_left;
                 std::fprintf(stderr, "[aram] field %llu %s mm=%08x ar=%08x cnt=%x pc=%08x lr=%08x\n", (unsigned long long)m.fields,
                              to_aram ? "RAM->ARAM" : "ARAM->RAM", m.ar_mm, a, count, u32(m.cpu.pc), m.cpu.lr);
             }
-            if (main_ptr && a + count <= m.aram.size()) {
+            if (main_ptr && a >= m.aram.size()) {
+                if (!to_aram) std::memset(main_ptr, 0, count);
+            } else if (main_ptr && a + count <= m.aram.size()) {
                 if (to_aram) std::memcpy(m.aram.data() + a, main_ptr, count);
                 else std::memcpy(main_ptr, m.aram.data() + a, count);
             } else {

@@ -168,12 +168,20 @@
 
 ## Leads (not yet checked)
 
-- Boot arena (fixed): the host placed the FST, and so the arena's top, 0x20
-  above the reference; it now uses `0x81800000 - 12 - FST max` aligned down
-  to 32 bytes, and the game reports `Arena : 0x8035cfa0 - 0x817f47a0` as on
-  the reference. Route 2 still replays to 26,000 fields; `wlp2` still links at
-  the scene slot. The font archive now mounts at `0x8100DE80`; the reference
-  mounts it at `0x8100DF00`, so another allocation still differs by 0x80.
+- Boot block (fixed, compared word by word with the reference's low memory
+  300 frames in): the FST at the top of RAM (`0x817F47C0`), ArenaHi 0x20 lower
+  (`0x817f47a0`, as the game's boot report on the reference), bi2 (disc
+  0x440) below the FST with its pointer at `0xF4`, the simulated memory size
+  at `0xF0` and the memory top at `0xEC`. Left different: the OS's thread
+  context pointers (`0x800000C0..E4`: `0x80317F70` there, `0x80318288` here)
+  and time words.
+- ARAM (fixed): the SDK's size probe found a 4 MiB expansion (the game's
+  `0x800000D0` read 20 MiB) because DMA addresses past 16 MiB wrapped into
+  ARAM; they now go to an empty expansion port (writes dropped, reads zero) and
+  the game sees 16 MiB, as on the reference. Route 2 replays to 26,000 fields;
+  `wlp2` links at the scene slot. The font archive still mounts at
+  `0x8100DE80`, the reference's at `0x8100DF00` (0x80 apart: the thread
+  context placement is the next suspect).
   The FST rule differs between apploader builds (Sunshine's 2002 apploader
   leaves out the 12 bytes; its arena already matched), so the robust fix for
   every host of this family is to run the disc's own apploader at boot, as the
