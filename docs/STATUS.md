@@ -102,11 +102,18 @@
   `8d5b4ef` (a preloaded map reads the bytes of its load). Text now reads
   correctly (`docs/screenshots/takakura-dialog.png`). Needs an Eye of
   Providence build with that commit (0.1.3 does not have it).
+- The title's pink patch was the same stale memory: with the fix the title is
+  clean (`docs/screenshots/title.png`). The puppy choice and the naming screen
+  work (the puppy is called Nimbus).
+- After the naming the game links **`wlp2` (module 3) at the scene slot
+  `0x8097CE40`** (BSS `0x809B74A0`, read from guest RAM: base + the file size
+  rounded to 32 bytes). Route 2 (`HM_PAD_RECORD`, 376 input changes, the title
+  menu's first choice, Pointy Ears, "Nimbus") runs from boot to that link.
+
 
 ## Next
 
-1. The pink patch on the title; the naming screen with the fixed font; then
-   on into the first day (where `wlp2` and `wlp0` link: the host names their
-   addresses).
+1. Boot with `wlp2` at the scene slot (lifting), then on into the first day;
+   `wlp0` and any other placements as the host names them.
 2. The AX command lists this game sends (the host's AX path comes from
    Beyblade, where MusyX drives AX).
