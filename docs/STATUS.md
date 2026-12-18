@@ -169,6 +169,23 @@
   the highlighted words drawn blue in both. (With an empty card the reference
   asks to create a system file first, the loop seen here on the first boot.)
 
+## Open: colour garbage over the village field at dusk (found live, 15:27)
+
+- Diary 2, into the village, by the log house with the doghouse: from about
+  7 PM the fenced field fills with blocks of colourful garbage
+  (`docs/screenshots/village-field-garbage.png`, Eye of Providence at
+  `ffd4dc9`). It holds frame after frame.
+- Same spot with Eye of Providence 0.1.3 (no `8d5b4ef`/`09f3cde`/`ffd4dc9`):
+  no garbage, but the old 40-pixel checkerboard of the see-through fade
+  (`docs/screenshots/village-field-eop013.png`; its HUD clock garbled, the
+  old TMEM font fault). So the garbage is the see-through fade draw as the
+  new renderer does it there. First suspect: `ffd4dc9` scaling a coordinate
+  whose scale register does not belong to the map it samples (scale taken by
+  texcoord, size by map). Second: a preloaded-map bind reading TMEM.
+- Repro: `../work/walk-village.sh` after loading diary 2 (the walk drifts;
+  steer the last steps by hand), or route 5 (recorded on the way, 0.1.3).
+- **Hold `ffd4dc9` out of any release until this is understood.**
+
 ## Leads (not yet checked)
 
 - Boot block (fixed, compared word by word with the reference's low memory
