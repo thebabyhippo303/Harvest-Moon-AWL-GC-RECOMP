@@ -193,6 +193,15 @@
   draws there (map sizes against `texdims.zw`), and limit the rule to the
   case it was made for, or follow the hardware fully (the scale always
   applies, with the registers kept exactly as GX writes them).
+- Probe at that spot (renderer, draws where the new rule changes the
+  coordinate): exactly one, stage 1, texcoord 0, map 0 = `00AB97E0`, a
+  320x224 RGB5A3 texture (an EFB-copy size), with the coordinate's scale
+  register at 512x512. Scaling by 512/320, 512/224 sends it far outside the
+  copy: the garbage. On the farm the rule's case is a 16x16 mask with scale
+  640x448. Next: whether the game's texture object here is really 512x512
+  (and the renderer reports the copy's size instead), which would make the
+  ratio 1 on hardware; then size the rule from the texture object, not the
+  resolved copy.
 - **Hold `ffd4dc9` out of any release until this is understood.**
 
 ## Leads (not yet checked)
