@@ -87,6 +87,9 @@
   has to be made deterministic instead.
 - A recorded route (`HM_PAD_RECORD`, 140 input changes) from boot to that
   point, kept in the work folder, so each new core is checked by replay.
+- With `wlp1` lifted at both addresses (core `c41bf405…`), the route replays
+  through the move and on to 434 guest seconds (26,000 fields, uncapped) with
+  no stop; at the end only module 2 (`wlp1`, at `0x8097CE40`) is linked.
 
 ## Next
 
