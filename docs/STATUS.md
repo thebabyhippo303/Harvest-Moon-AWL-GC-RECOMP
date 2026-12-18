@@ -77,7 +77,16 @@
   scene on a beach (`docs/screenshots/opening-beach.png`), then **the farm**:
   the player and Takakura at the fence by the grass field, water trough and
   buildings (`docs/screenshots/farm.png`), all drawn through Eye of
-  Providence, no stop. `wlp2` and `wlp0` have not linked yet.
+  Providence, no stop. `wlp2` and `wlp0` have not linked yet. Sound plays
+  (AX; about -18 dB mean into the stream's sink).
+- 340 guest seconds in (after the puppy scene) the game **unloads `wlp1` and
+  links it again at `0x8097CE40`** (BSS `0x809E6AE0`): it loads the module
+  wherever its heap has room. The host now keeps one core per address and
+  runs the one lifted for where the module is; the lift adds that placement
+  (`rel2b_`). If the game keeps finding new addresses, the module's placement
+  has to be made deterministic instead.
+- A recorded route (`HM_PAD_RECORD`, 140 input changes) from boot to that
+  point, kept in the work folder, so each new core is checked by replay.
 
 ## Next
 
