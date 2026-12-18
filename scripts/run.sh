@@ -57,5 +57,6 @@ fi
 exec "$HOST" --core "$CORE" \
   --rel-image "2:0x8035CFA0:0x803C6C40:rel2_" \
   --rel-image "2:0x8097CE40:0x809E6AE0:rel2b_" \
+  --rel-image "3:0x8097CE40:0x809B74A0:rel3b_" \
   --disc "$DISC" --eop "$EOP_LIB" \
   --eop-dir "$WORK/eop" --save-dir "$WORK/saves" "$@"

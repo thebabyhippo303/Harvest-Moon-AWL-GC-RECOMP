@@ -14,6 +14,11 @@
         "member": "wlp1.rel",
         "profile": "rel-wlp1b-profile.json",
         "prefix": "rel2b_"
+      },
+      {
+        "member": "wlp2.rel",
+        "profile": "rel-wlp2b-profile.json",
+        "prefix": "rel3b_"
       }
     ]
   }
