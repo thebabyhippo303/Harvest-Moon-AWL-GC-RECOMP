@@ -24,6 +24,13 @@
   layout). `dgx_game.py` against Sagas: `GXBegin_sth` `801CE378`, `__GXData`
   at `r2 - 24392`, GX library `801CB1C4..801D3338`.
 - **Host:** from the Super Mario Sunshine port (`hm-gc`).
+- **REL modules** (headers, version 3): `wlp0.rel` = module 1 (22 sections,
+  text `0x2EF18` bytes, BSS `0x4144`, imports modules 3, 1, 0), `wlp1.rel` =
+  module 2 (text `0x46154`, BSS `0x4AF4`, imports 3, 2, 0), `wlp2.rel` =
+  module 3 (text `0x21880`, BSS `0x304`, imports the main program only). So
+  `wlp2` is a shared base loaded with `wlp0` or `wlp1`, which import from it;
+  those two may take turns at one address, as Beyblade's menu and battle
+  modules do.
 
 ## In progress
 
