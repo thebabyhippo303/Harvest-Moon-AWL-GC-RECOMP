@@ -52,6 +52,26 @@ scripts/build_host.sh
 scripts/run.sh
 ```
 
+## Controls
+
+Eye of Providence's keyboard defaults (a controller works as well; keys can be
+rebound in its settings, `Escape`):
+
+| GameCube | Key |
+|---|---|
+| A (talk, use, confirm) | `X` |
+| B (cancel) | `Z` |
+| X / Y | `C` / `S` |
+| Z | `D` |
+| Start | `Enter` |
+| L / R | `Q` / `W` |
+| Control stick (walk) | Arrow keys |
+| C-stick (camera) | `I` / `J` / `K` / `L` |
+| D-pad | `T` / `F` / `G` / `H` |
+
+In game: the diary by the bed saves to the memory card
+(`../work/saves/GYWEE9-A.raw`); Continue on the title loads it.
+
 ## No game code or assets are in this repository
 
 The disc, the lifted C, the compiled core, saves and RAM dumps stay in a
