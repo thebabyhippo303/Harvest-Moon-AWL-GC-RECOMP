@@ -91,9 +91,22 @@
   through the move and on to 434 guest seconds (26,000 fields, uncapped) with
   no stop; at the end only module 2 (`wlp1`, at `0x8097CE40`) is linked.
 
+## Text fixed (TMEM preloads)
+
+- The font (`font.tpl` image 0, I4 1008x648) is preloaded into TMEM at boot
+  (`GXPreLoadEntireTexture`) and its RAM reused before the title screen; the
+  game draws text from TMEM. Confirmed against the reference: guest RAM at the
+  moment the font archive is mounted (frame 1013) shows the same reuse there.
+- Eye of Providence did not model TMEM preloads and read the texture from RAM
+  at draw time: garbled menus, black boxes. Fixed in Eye of Providence
+  `8d5b4ef` (a preloaded map reads the bytes of its load). Text now reads
+  correctly (`docs/screenshots/takakura-dialog.png`). Needs an Eye of
+  Providence build with that commit (0.1.3 does not have it).
+
 ## Next
 
-1. The garbled menu text and the pink patch; then New Game (where `wlp2` and
-   `wlp0` link: the host names their addresses).
+1. The pink patch on the title; the naming screen with the fixed font; then
+   on into the first day (where `wlp2` and `wlp0` link: the host names their
+   addresses).
 2. The AX command lists this game sends (the host's AX path comes from
    Beyblade, where MusyX drives AX).
