@@ -132,6 +132,9 @@
 - Sleeping: the bedside menu saves to the card at bedtime (diary 2 written),
   a sleep before evening is a nap to 6 PM, and sleeping on runs the clock
   through the night to 7 AM with the room's lighting following the hour.
+- The farmhouse TV: the News Hour (newscaster, aerial picture, topics)
+  drawn into the set's screen (`docs/screenshots/tv-news.png`); loading the
+  bedtime save (diary 2) works.
 
 ## The see-through fade (fixed)
 
