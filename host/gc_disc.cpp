@@ -201,10 +201,11 @@ bool Disc::write_boot_info(uint8_t* ram, uint32_t ram_size, uint32_t aram_size, 
             error = "disc FST does not fit";
             return false;
         }
-        // The apploader puts the FST at the very top of RAM (32-byte
-        // aligned, room for the disc's stated maximum) and the arena ends
-        // just below it.
-        fst_addr = (0x80000000u + ram_size - fst_max) & ~31u;
+        // The apploader puts the FST near the top of RAM: 12 bytes below the
+        // end, room for the disc's stated maximum, 32-byte aligned, and the
+        // arena ends just below it (the game's own boot report then reads
+        // "Arena : ... - 0x817f47a0" for Harvest Moon, as on the reference).
+        fst_addr = (0x80000000u + ram_size - 12u - fst_max) & ~31u;
         std::memcpy(ram + (fst_addr - 0x80000000u), b + fst_offset, fst_size);
         std::memcpy(ram, b, 0x20); // disc header: id, maker, disc number, version, streaming
     }

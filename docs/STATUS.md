@@ -158,11 +158,12 @@
 
 ## Leads (not yet checked)
 
-- Boot arena: the game's own report says `Arena : 0x8035cfa0 - 0x817f47c0` here
-  and `- 0x817f47a0` in the reference (Dolphin): the host places the FST, and
-  so the arena's top, 0x20 higher (the host aligns `0x81800000 - FST max`
-  down to 32 bytes; the reference matches `0x817FFFF4 - FST max` aligned
-  down). Heap layouts shift with it (the font archive mounts 0x60 apart).
+- Boot arena (fixed): the host placed the FST, and so the arena's top, 0x20
+  above the reference; it now uses `0x81800000 - 12 - FST max` aligned down
+  to 32 bytes, and the game reports `Arena : 0x8035cfa0 - 0x817f47a0` as on
+  the reference. Route 2 still replays to 26,000 fields; `wlp2` still links at
+  the scene slot. The font archive now mounts at `0x8100DE80`; the reference
+  mounts it at `0x8100DF00`, so another allocation still differs by 0x80.
 - The game reports `StateConvert.cpp(827): Failed to set texture in
   GEOSetTexture()` (about 11 s in, then now and then); whether the reference
   prints it too is open (its console log stopped after the SDK banners).
