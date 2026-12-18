@@ -3798,5 +3798,11 @@ int main(int argc, char** argv) {
     std::fprintf(stderr, "hm-gc: stopped after %llu fields (%.2f guest seconds): %s\n",
                  (unsigned long long)m.fields, double(m.now) / double(kCpuHz),
                  m.stop_reason.empty() ? "done" : m.stop_reason.c_str());
+    if (const char* dump = BENV("HM_DUMP_RAM")) { // diagnostics: guest RAM at an ordinary stop too (frame limit, window closed)
+        if (FILE* f = std::fopen(dump, "wb")) {
+            std::fwrite(m.ram, 1, kRamSize, f);
+            std::fclose(f);
+        }
+    }
     return 0;
 }

@@ -56,6 +56,16 @@
   (159 peeks answered from the renderer's depth).
 - Faults seen: the menu text under the logo is garbled; a pink striped patch in
   the top-right corner.
+- **The text** (title menu garbled, dialog text as black boxes): the font is
+  `font.tpl` image 0, I4 1008x648, drawn from `0x8100E060` (renderer probe:
+  one quad per glyph, texture matrix picks the 23-pixel cell, TEXC x RASC,
+  alpha TEXA x RASA). The atlas is intact in guest RAM at fields 300 and 900;
+  between fields 900 and 1,100 it is overwritten: the game reads `title.tpl`
+  (0x55520 bytes to `0x81048AA0`) and `map1-doorcol.oqt` (to `0x8100E7E0`)
+  into that memory, and heap bookkeeping appears there. `font.tpl` itself never
+  arrives by a disc read (DI trace, first 1,100 fields), so it comes another
+  way (ARAM is the next suspect). Not a renderer fault: decode, palettes,
+  deferral and GPU decode were ruled out.
 
 ## Next
 
