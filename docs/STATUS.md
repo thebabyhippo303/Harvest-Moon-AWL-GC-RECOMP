@@ -111,9 +111,22 @@
   menu's first choice, Pointy Ears, "Nimbus") runs from boot to that link.
 
 
+## Past wlp2 (laptop, Agent OS desktop, live)
+
+- Core `09506c10…` with `wlp2` at the scene slot (`rel3b_`, 889 functions):
+  route 2 replays through the `wlp2` link to 26,000 fields (uncapped) with
+  no stop; then live play: the cow (named Sunny), Takakura's tour of the
+  valley and the neighbours (`docs/screenshots/town-dialog.png`,
+  `docs/screenshots/village.png`).
+- Later the game streams the font into TMEM in 16 KiB pieces (the rows it
+  needs, at the font's TMEM offset); the first snapshot fix could not serve
+  that and the renderer stopped. Eye of Providence `09f3cde` models TMEM
+  itself (1 MiB); its 69 tests pass with today's three commits.
+
 ## Next
 
-1. Boot with `wlp2` at the scene slot (lifting), then on into the first day;
-   `wlp0` and any other placements as the host names them.
+1. On into the first day; `wlp0` and any other placements as the host names
+   them. An Eye of Providence release with `8d5b4ef`, `b6b670d` and `09f3cde`
+   for the README's run instructions.
 2. The AX command lists this game sends (the host's AX path comes from
    Beyblade, where MusyX drives AX).
