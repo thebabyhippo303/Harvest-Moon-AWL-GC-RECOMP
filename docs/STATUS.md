@@ -184,6 +184,15 @@
   texcoord, size by map). Second: a preloaded-map bind reading TMEM.
 - Repro: `../work/walk-village.sh` after loading diary 2 (the walk drifts;
   steer the last steps by hand), or route 5 (recorded on the way, 0.1.3).
+- Bisected (15:38): Eye of Providence main with only `ffd4dc9` reverted
+  shows the old checker there and no garbage. So `ffd4dc9` (TEV sampling at
+  coordinate x scale / map size) is the cause at this spot, while it fixes the
+  fade on the farm. Likely a draw whose coordinate scale register is not the
+  one that belongs to the bound map (stale, or set for another map), so a
+  colour texture is sampled far outside its own coordinates. Next: probe the
+  draws there (map sizes against `texdims.zw`), and limit the rule to the
+  case it was made for, or follow the hardware fully (the scale always
+  applies, with the registers kept exactly as GX writes them).
 - **Hold `ffd4dc9` out of any release until this is understood.**
 
 ## Leads (not yet checked)
