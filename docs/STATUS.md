@@ -32,13 +32,27 @@
   those two may take turns at one address, as Beyblade's menu and battle
   modules do.
 
+## First boot (laptop, in an Agent OS desktop, live)
+
+- Core `GYWEE9.so` (Nimbus Lifter `c88fc71`, `-O2`): 12,191 functions, 230
+  compile units, 11 minutes on the gaming desktop.
+- `hm-gc` took the disc for a bare DOL: the disc check wanted the id's last two
+  characters to be digits; they are the maker code (Natsume `E9`). It now reads
+  the disc magic word at `0x1C`.
+- Then: the DSP program is **AX** (`fnv 22f550c4a656ede8`, the host's AX path),
+  and within 25 ms the game links **`wlp1.rel` (module 2) at `0x8035CFA0`**, BSS
+  `0x803C6C40` (read from guest RAM at the stop). Only module 2 was linked then.
+- `wlp1` imports from `wlp2` (module 3), which links later: the lifter needs its
+  address to resolve those calls (`unresolved REL import 3`). Provisional base
+  `0x803CB740` (the first 32-byte boundary after `wlp1`'s BSS); the host names
+  the real one if it differs.
+
 ## In progress
 
-- Lifting the main program on the gaming desktop (12,191 functions, `-O2`).
+- Relift with `wlp1` as an image (`rel2_`) and `wlp2` as its import.
 
 ## Next
 
-1. First boot of the main program; note where the game links `wlp0..2`
-   (the host stops and names the address of a REL with no lifted core).
-2. Lift the three RELs at those addresses (Beyblade's `images` route).
-3. The DSP program the game uploads: identify it, then its protocol.
+1. Boot with `wlp1`; then `wlp2` and `wlp0` at the addresses the host names.
+2. The AX command lists this game sends (the host's AX path comes from
+   Beyblade, where MusyX drives AX).
