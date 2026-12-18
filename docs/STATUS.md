@@ -147,6 +147,8 @@
   Game. Replays for checks run with the cache warm.
 - Saving works: the diary writes the memory card (`saves/GYWEE9-A.raw`) and
   Continue loads it back (route 3: boot, Continue, load, walk to the fade).
+- The same memory-card image loads in the reference (Dolphin, mirror
+  `tools/gc-reference/dolphin_frames.sh`): the card format matches.
 
 ## Next
 
