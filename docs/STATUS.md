@@ -202,6 +202,16 @@
   (and the renderer reports the copy's size instead), which would make the
   ratio 1 on hardware; then size the rule from the texture object, not the
   resolved copy.
+- Second probe (every stage of the draws that bind `00AB97E0`): the first
+  such draws are the see-through draws themselves (8x4 mask on texcoord 2,
+  the copy on texcoord 1, the object texture on texcoord 0), all with scale
+  equal to size, so unchanged by the rule. The changed draw is a different
+  one (24 vertices) that samples the copy through texcoord 0 while
+  texcoord 0's scale register still says 512x512. Lead for next time: a scale
+  register left over from an earlier binding of texcoord 0 (the SDK rewrites
+  it only when its dirty state says so), or seen by the renderer at a
+  different point in the command stream than the hardware sees it. Compare
+  with the reference's behaviour at this spot before changing the rule.
 - **Hold `ffd4dc9` out of any release until this is understood.**
 
 ## Leads (not yet checked)
