@@ -47,12 +47,19 @@
   `0x803CB740` (the first 32-byte boundary after `wlp1`'s BSS); the host names
   the real one if it differs.
 
-## In progress
+## Title screen (laptop, Agent OS desktop, live)
 
-- Relift with `wlp1` as an image (`rel2_`) and `wlp2` as its import.
+- Core with `wlp1` as an image (`rel2_`, 1,355 functions; `wlp2` imported at the
+  provisional `0x803CB740`): the game runs 150 guest seconds (8,905 fields)
+  with no stop and reaches its **title screen** (`docs/screenshots/title.png`),
+  drawn through Eye of Providence; AX runs; the game reads depth through the EFB
+  (159 peeks answered from the renderer's depth).
+- Faults seen: the menu text under the logo is garbled; a pink striped patch in
+  the top-right corner.
 
 ## Next
 
-1. Boot with `wlp1`; then `wlp2` and `wlp0` at the addresses the host names.
+1. The garbled menu text and the pink patch; then New Game (where `wlp2` and
+   `wlp0` link: the host names their addresses).
 2. The AX command lists this game sends (the host's AX path comes from
    Beyblade, where MusyX drives AX).

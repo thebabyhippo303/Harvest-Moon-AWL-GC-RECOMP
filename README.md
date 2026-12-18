@@ -19,7 +19,10 @@ host of the [Super Mario Sunshine port](https://github.com/thebabyhippo303/SMS-G
 
 ## Status
 
-**Bring-up, day one.** `docs/STATUS.md` has the exact state.
+**Bring-up, day one: the title screen runs natively.** `docs/STATUS.md` has
+the exact state.
+
+![Title screen](docs/screenshots/title.png)
 
 - Disc intake: `GYWEE9` rev 0, `main.dol` SHA-256 `4f2fea4d…b919`, one main
   program plus three REL modules (`wlp0.rel`, `wlp1.rel`, `wlp2.rel`); Dolphin
