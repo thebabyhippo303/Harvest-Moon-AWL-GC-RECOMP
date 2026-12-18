@@ -64,8 +64,12 @@
   (0x55520 bytes to `0x81048AA0`) and `map1-doorcol.oqt` (to `0x8100E7E0`)
   into that memory, and heap bookkeeping appears there. `font.tpl` itself never
   arrives by a disc read (DI trace, first 1,100 fields), so it comes another
-  way (ARAM is the next suspect). Not a renderer fault: decode, palettes,
-  deferral and GPU decode were ruled out.
+  way. ARAM (`HM_TRACE_ARAM`) does not put it there either; the game itself
+  streams ARAM data over that area at field 1,029 (`pc 801c1f58`, 0x1000-byte
+  pieces to `0x81021EC0`..). Disc reads are sound (`--trace-di`: command
+  length = DMA length in all 382 reads). Not a renderer fault: decode,
+  palettes, deferral and GPU decode were ruled out. Open: where the font comes
+  from and why the game draws text from memory it has reused.
 
 ## Next
 

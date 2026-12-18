@@ -1395,8 +1395,8 @@ void di_start(Machine& m) {
     const u32 len = m.di_regs[6];
     if (m.di_trace_left > 0) {
         --m.di_trace_left;
-        std::fprintf(stderr, "[di] cmd=%02x off=%08x len=%x mar=%08x sr=%x pc=%08x\n", cmd, m.di_regs[3] << 2,
-                     m.di_regs[4], m.di_regs[5], m.di_regs[0], m.cpu.pc);
+        std::fprintf(stderr, "[di] cmd=%02x off=%08x len=%x mar=%08x dmalen=%x sr=%x pc=%08x field=%llu\n", cmd, m.di_regs[3] << 2,
+                     m.di_regs[4], m.di_regs[5], m.di_regs[6], m.di_regs[0], m.cpu.pc, (unsigned long long)m.fields);
     }
     u64 delay = 20000;
     switch (cmd) {
@@ -2089,6 +2089,12 @@ void mmio_write16(Machine& m, u32 addr, u16 v) {
             const bool to_aram = (m.ar_cnt & 0x80000000u) == 0;
             uint8_t* main_ptr = m.ram_ptr(m.ar_mm, count);
             const u32 a = m.ar_ar & (u32(m.aram.size()) - 1);
+            static int aram_trace_left = BENV("HM_TRACE_ARAM") ? std::atoi(BENV("HM_TRACE_ARAM")) : 0;
+            if (aram_trace_left > 0) { // diagnostics: HM_TRACE_ARAM=N logs the first N ARAM DMAs
+                --aram_trace_left;
+                std::fprintf(stderr, "[aram] field %llu %s mm=%08x ar=%08x cnt=%x pc=%08x lr=%08x\n", (unsigned long long)m.fields,
+                             to_aram ? "RAM->ARAM" : "ARAM->RAM", m.ar_mm, a, count, u32(m.cpu.pc), m.cpu.lr);
+            }
             if (main_ptr && a + count <= m.aram.size()) {
                 if (to_aram) std::memcpy(m.aram.data() + a, main_ptr, count);
                 else std::memcpy(main_ptr, m.aram.data() + a, count);
