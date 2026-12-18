@@ -127,6 +127,27 @@
   walking (the camera follows), the door, outside at dawn with the puppy in its
   doghouse (`docs/screenshots/farm-morning.png`). No stop from boot to here.
 
+## Open: the see-through fade
+
+- When a building stands between the camera and the player the game fades it
+  (reviews: "the houses smoothly fade transparent"). Here it shows as a
+  screen-aligned checkerboard of 40-pixel cells, half the building and half the
+  scene behind (`docs/screenshots/see-through-bug.png`).
+- Every object draw in that scene carries an indirect stage: map 1 is a 16x16
+  IA8 texture (`00A5A960`), read with texcoord 0 at a quarter scale (texcoord 0
+  scale 128), offsetting TEV stage 1's lookup of the object's texture through
+  indirect matrix 0 (`0.5` diagonal, scale field 12) with ST bias; alpha test
+  greater than 127 on `TEXA x KONST alpha`. Eye of Providence's coordinate and
+  offset arithmetic for it follows the hardware rules on paper; next, the 16x16
+  texture's contents and how the fade value reaches the alpha test.
+- The game's sea (the opening beach) also depends on its indirect stage: with
+  the offsets forced to zero (renderer probe) it turns white.
+- Route replays are exact while the renderer's shader cache is warm; with a cold
+  cache, compile stalls moved the title inputs and the replay started a New
+  Game. Replays for checks run with the cache warm.
+- Saving works: the diary writes the memory card (`saves/GYWEE9-A.raw`) and
+  Continue loads it back (route 3: boot, Continue, load, walk to the fade).
+
 ## Next
 
 1. On into the first day; `wlp0` and any other placements as the host names
