@@ -41,6 +41,14 @@ if [ -z "${NIMBUS_LIFTER:-}" ] && [ "$(git -C "$LIFTER" rev-parse HEAD)" != "$KI
 fi
 "$LIFTER/nimbus-lift" --verify >/dev/null
 cp "$REPO_ROOT"/lift/*.json "$WORK/"
+# REL modules another module imports from (rel_imports in lift/rel-*-profile.json) are read from the disc
+python3 -I - "$REPO_ROOT/scripts" "$DISC" "$WORK" <<'PY'
+import sys
+sys.path.insert(0, sys.argv[1])
+import hmdisc
+for name in ("wlp2.rel",):
+    open(f"{sys.argv[3]}/{name}", "wb").write(hmdisc.read_file(sys.argv[2], name))
+PY
 
 OUT="$WORK/ppc"
 if [ -e "$OUT" ]; then
