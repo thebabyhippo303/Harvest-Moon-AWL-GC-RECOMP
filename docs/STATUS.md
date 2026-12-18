@@ -152,8 +152,12 @@
 
 ## Next
 
-1. On into the first day; `wlp0` and any other placements as the host names
-   them. An Eye of Providence release with `8d5b4ef`, `b6b670d`, `09f3cde`
+1. On into the first days. The three modules, by their own strings: `wlp1`
+   the farm menus (seeds, crops, cooking, treasure), `wlp2` the house and barn
+   interiors (`jitaku-*`, `doubutsugoya`, `torigoya`), `wlp0` the minigames
+   (`BoardGame.cpp`, `RelocationMinigame.cpp`, `ObjectSyoMini.cpp`): later in
+   the game, so its link address comes when a minigame first starts (the host
+   names it). An Eye of Providence release with `8d5b4ef`, `b6b670d`, `09f3cde`
    and `ffd4dc9` for the README's run instructions.
 2. The AX command lists this game sends (the host's AX path comes from
    Beyblade, where MusyX drives AX).
