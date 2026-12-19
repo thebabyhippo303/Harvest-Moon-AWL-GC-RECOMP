@@ -96,7 +96,7 @@ To build Eye of Providence from source instead of downloading the release,
 run `EOP_FROM_SOURCE=1 scripts/setup.sh …` (see its `BUILD.md`; about half an
 hour). `EOP_DIR=CHECKOUT` uses a checkout you already built, and
 `EOP_LIB=/path/to/libsagas_live_graphics.so` a library you already have.
-The source build checks out the same tag as the release (`v0.1.5`).
+The source build checks out the same tag as the release (`v0.1.6`).
 
 ### Launcher
 
@@ -335,10 +335,10 @@ bundled trial scene renders pixel-identical to 0.1.3.
   says 512x512, a leftover scale, so the copy is sampled far outside its own
   coordinates. It stays out until its rule is right.
 
-The scripts pin the **Eye of Providence 0.1.4** Linux release (tag commit
-`c0dd6c3`, tarball SHA-256 in `scripts/build_eop.sh`). It is 0.1.3 plus
-`8d5b4ef`, `09f3cde` and `b6b670d`. With it the text reads cleanly; the
-see-through fade is still the coarse checker.
+The scripts pin the **Eye of Providence 0.1.6** Linux release (tag commit `d5b8fdf`,
+tarball SHA-256 in `scripts/build_eop.sh`). The play above was on 0.1.4,
+which is 0.1.3 plus `8d5b4ef`, `09f3cde` and `b6b670d`: with it the text reads
+cleanly and the see-through fade is still the coarse checker. 0.1.6's one change, a texture copy sampled through a larger descriptor placed at its top-left, was made for the Budokai shadows; this game was not re-run on 0.1.6.
 
 ## License and provenance
 
