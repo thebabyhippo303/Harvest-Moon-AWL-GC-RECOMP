@@ -35,18 +35,20 @@ SCALES = [(1, "1x  640 x 480 (original)"), (2, "2x  1280 x 960"), (3, "3x  1920 
           (4, "4x  2560 x 1920"), (5, "5x  3200 x 2400"), (6, "6x  3840 x 2880")]
 CONTROLS = [
     ("Keyboard", "GameCube"),
-    ("Arrow keys", "Control stick"),
-    ("X", "A  (jump)"),
-    ("Z", "B  (dive, talk, pick up)"),
-    ("C / S", "X / Y  (switch nozzle / look around)"),
-    ("D", "Z  (map)"),
-    ("Q / W", "L / R  (camera / FLUDD spray)"),
-    ("Return", "Start  (pause)"),
+    ("Arrow keys", "Control stick  (walk)"),
+    ("X", "A  (talk, use, confirm)"),
+    ("Z", "B  (cancel)"),
+    ("C / S", "X / Y"),
+    ("D", "Z"),
+    ("Q / W", "L / R"),
+    ("Return", "Start"),
+    ("I / J / K / L", "C-stick"),
+    ("T / F / G / H", "D-pad"),
     ("F1", "Renderer menu: video, audio, controls, saves"),
     ("F3", "Performance overlay"),
     ("F11", "Full screen"),
 ]
-LAUNCH_TIP = ("R sprays with FLUDD: an analog trigger sprays as hard as it is pressed. "
+LAUNCH_TIP = ("Save in the diary by the bed; Continue on the title screen loads it. "
               "A controller works too.")
 
 
@@ -137,7 +139,7 @@ def status(settings):
         "disc": (disc_ok, disc_msg),
         "renderer": (eop is not None, renderer_name(eop) if eop else "Eye of Providence not installed (Set up)"),
         "host": (host.is_file(), "built" if host.is_file() else "not built (Set up)"),
-        "game": (core is not None, ("lifted: one core (main.dol)" if lift_optimization() == "O2"
+        "game": (core is not None, ("lifted: one core (main.dol and the REL modules)" if lift_optimization() == "O2"
                                     else f"lifted at -{lift_optimization() or 'O?'}, a slow build: remove work/ppc, then Set up"
                                     ) if core else
                  "an older lift: remove work/ppc, then Set up"

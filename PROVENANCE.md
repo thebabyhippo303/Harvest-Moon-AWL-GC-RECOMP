@@ -1,38 +1,109 @@
 # Provenance
 
-Everything in this repository is GPL-3.0-only unless a file says otherwise.
+Exact revisions used to produce the recorded lift/run, and what was
+borrowed from where. Game inputs, generated code and saves are **not** in
+this repository (see `.gitignore`); they live in the per-user work folder
+(`../work/` next to this checkout, or `$HM_WORK`). Everything in this
+repository is GPL-3.0-only unless a file says otherwise.
+
+## Game input (user-local, not committed)
+
+- Title: Harvest Moon: A Wonderful Life (USA), GameCube `GYWEE9`, disc 0,
+  revision 0 (maker code `E9`, Natsume).
+- Extracted `main.dol` SHA-256:
+  `4f2fea4d578bd4001b4f6646bde55c6fb41956a422cfd72dd556a8c8bcc9b919`
+  (3,060,224 bytes; checked by `scripts/hmdisc.py`, `DOL_SHA256`).
+- DOL entry `0x80003154`; text at `0x80003100` and `0x80005980`, BSS
+  `0x802E8E00`.
+- REL modules on the disc: `wlp0.rel` (module 1), `wlp1.rel` (module 2),
+  `wlp2.rel` (module 3). Dolphin SDK `0x2301` (2003). The disc ships no
+  symbol map.
+
+## Lift (pinned Nimbus Lifter)
+
+- Nimbus Lifter (Kit 07), commit `c88fc7143bd231727871bfa7aaf6c026b3c6cd3a`
+  (pinned by `scripts/make_core.sh`):
+  https://github.com/thebabyhippo303/Nimbus-Lifter/tree/c88fc7143bd231727871bfa7aaf6c026b3c6cd3a
+- Command: `nimbus-lift --profile lift-profile.json --input <disc.iso>
+  --out <work>/ppc --compile --opt O2 --jobs N` (`scripts/make_core.sh`).
+- One module, `GYWEE9.so`: `main.dol` plus REL images lifted for the address
+  the game links each at (`lift/lift-profile.json`): `wlp1.rel` at
+  `0x8035CFA0` (`rel2_`) and at `0x8097CE40` (`rel2b_`), `wlp2.rel` at
+  `0x8097CE40` (`rel3b_`). `wlp0.rel` is not lifted yet.
+- Recorded results (`docs/STATUS.md`): the first core, 12,191 guest
+  functions, 230 compile units, 11 minutes on the gaming desktop; `rel2_`
+  1,355 functions; `rel3b_` 889 functions; the core used for the recorded
+  play is `09506c10…`. Full digests were not recorded in this repository.
+- Direct GX profile (`lift/dgx.json`, `lift/dgx-rel.json`) from the
+  lifter's `dgx_game.py`, checked against Dragon Ball Z: Sagas (the same
+  2003 SDK `GXBegin` layout).
+- The generated source tree and `.so` stay in the work folder. They are
+  derived from the copyrighted game binary and are never committed here.
+
+## Renderer (required, no fallback)
+
+- Eye of Providence: https://github.com/thebabyhippo303/eye-of-providence
+- Release used by setup: **0.1.4** Linux release, a GitHub pre-release
+  (https://github.com/thebabyhippo303/eye-of-providence/releases/tag/v0.1.4,
+  tag commit `c0dd6c3daf0f74c8ac731071de3ef3f93c670fcd`), tarball
+  `eye-of-providence-0.1.4-linux-x86_64.tar.gz` SHA-256
+  `6c8d4ec6a961226e4a9200025a48833f2ba327dd0a6d263cfaf241ea9ca844d8`
+  (pinned in `scripts/build_eop.sh`). It is 0.1.3 plus `8d5b4ef`, `09f3cde`
+  (TMEM preloads) and `b6b670d` (NaN light attenuation).
+- `ffd4dc9` (hand-set texcoord scale) is not in 0.1.4: it was reverted on
+  EoP `main` as `2ed54ae` until its rule is right. It fixed the see-through
+  fade but broke this game's village field at dusk (one draw samples a
+  320x224 EFB copy, `00AB97E0`, through texcoord 0 with a leftover 512x512
+  scale).
+- The earlier live runs and pictures used local builds of EoP `main`
+  (`~/eye-of-providence-public`) as those commits landed, some with
+  `ffd4dc9`, and 0.1.3 for comparisons. The launcher run on 0.1.4 and its
+  pictures used the release. Which picture came from which renderer:
+  README "Farm and valley gameplay". Details: README "Changes made to Eye of Providence" and `docs/STATUS.md`.
+- The host opens exactly one EoP GX window session and refuses to start
+  without it.
 
 ## Started from
 
 - **Super Mario Sunshine GameCube port** (same owner, GPL-3.0-only),
-  https://github.com/thebabyhippo303/SMS-GC-TNRP-RT at `bf47a12`: the host
-  (`host/`), scripts, launcher, tests and build files, renamed (`hm-gc`,
-  `HM_*` switches) and adapted to this game (this disc's ID and `main.dol`
-  digest). Its copyright lines are kept as they are. That port's own
-  provenance carries over with the files: it started from the
+  https://github.com/thebabyhippo303/SMS-GC-TNRP-RT at `bf47a12` (its newest
+  commit when this repository's host was copied; its host files are the same
+  through `52db36d`): the host (`host/`), scripts, launcher, tests and build
+  files, renamed (`hm-gc`, `HM_*` switches) and adapted to this game (this
+  disc's ID and `main.dol` digest), in this repository's second commit
+  (`4d0d486`; the first, `2f5d2b7`, holds only `LICENSE`). Its copyright
+  lines are kept as they are. That port's own provenance carries over with
+  the files: it started from the
   [Beyblade VForce port](https://github.com/thebabyhippo303/Beyblade-GC-Ember1.1-Template)
-  (Hashi components under MIT in `third_party/hashi`, the DejaVu font for the
-  IPL ROM font, code adapted from the Nimbus host by the owner's permission,
-  the VI interrupt rule following the public description of the GameCube VI),
-  and its JAudio mixer was written from Super Mario Sunshine's own DSP
-  program.
+  (the AX path, the Hashi components, the IPL font, code adapted from the
+  Nimbus host by the owner's permission, the VI interrupt rule following the
+  public description of the GameCube VI). Its JAudio path (not used by this
+  game, which runs AX) was written from the CC0 Super Mario Sunshine
+  decompilation's CPU side and from reading that game's DSP program.
 
-## Tools and components used, not bundled
+## Borrowed components (copied, with notices preserved)
 
-- **Nimbus Lifter** (same owner), https://github.com/thebabyhippo303/Nimbus-Lifter,
-  pinned in `scripts/make_core.sh`.
-- **Eye of Providence** 0.1.3 Linux release (same owner),
-  https://github.com/thebabyhippo303/eye-of-providence/releases/tag/v0.1.3,
-  pinned by SHA-256 in `scripts/build_eop.sh`.
+- **Hashi `gc-dev`** (`third_party/hashi/components/gc-dev/`): DTK ADPCM
+  decoder, memory-card format/checksum/flash-id, SRAM defaults. MIT,
+  `third_party/hashi/LICENSE-MIT.txt`.
+- **Hashi `gc-cheats`** (`third_party/hashi/components/gc-cheats/`): vendored
+  (Action Replay `.ini` decrypt/apply); linked but not applied by the host.
+  MIT, same notice file. Its test fixtures keep their own `.license`
+  sidecars.
+- **DejaVu Sans** glyphs for the IPL ROM font (`host/ipl_font_ansi.inc`,
+  made by `scripts/make_ipl_font.py`): `third_party/fonts/DejaVu-LICENSE`.
+  Nintendo's ROM font is not used or shipped.
+
+## Tools and inputs used, not bundled
+
+- **Nimbus Lifter** (above) and its `sig_name.py` / `dgx_game.py`.
 - **decomp-toolkit** 1.9.1 (`dtk`, MIT / Apache-2.0),
   https://github.com/encounter/decomp-toolkit, run as a tool to find the
-  function boundaries of `main.dol` (`dtk dol config` / `dtk dol split`).
-
-## Inputs read during intake (not in this repository)
-
-- The player's own disc: `GYWEE9`, revision 0, `main.dol` SHA-256
-  `4f2fea4d578bd4001b4f6646bde55c6fb41956a422cfd72dd556a8c8bcc9b919`.
+  function boundaries of `main.dol` (11,998 functions).
 - To name the SDK's functions by code signature: the symbol map of the Super
   Mario Sunshine decompilation (https://github.com/doldecomp/sms, CC0-1.0)
   and the Dragon Ball Z: Sagas reference map the Nimbus Lifter checks Direct
   GX against. The maps and the named result stay in the work folder.
+- **Dolphin**, run headless as the reference to compare the intro, the boot
+  block, the arena and the memory card (owner's tool mirror,
+  `tools/gc-reference/dolphin_frames.sh`). No Dolphin code is used.

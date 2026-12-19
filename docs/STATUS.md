@@ -249,3 +249,33 @@
    and `ffd4dc9` for the README's run instructions.
 2. The AX command lists this game sends (the host's AX path comes from
    Beyblade, where MusyX drives AX).
+
+## Eye of Providence 0.1.4 through the launcher (2026-12-18, 19:04-19:10 CST)
+
+- Eye of Providence 0.1.4 released at 19:04 (GitHub pre-release; tag commit
+  `c0dd6c3daf0f74c8ac731071de3ef3f93c670fcd`, tarball SHA-256
+  `6c8d4ec6…44d8`). It is 0.1.3 plus `8d5b4ef`, `09f3cde` (TMEM preloads) and
+  `b6b670d` (NaN light attenuation). `ffd4dc9` is not in it: reverted on EoP
+  `main` as `2ed54ae` until its rule is right. EoP's 69 tests pass; its
+  bundled trial scene renders pixel-identical to 0.1.3.
+  `scripts/build_eop.sh` pins 0.1.4.
+- Proven 19:06-19:10 on the laptop, in the SUNSHINE Agent OS desktop by
+  computer use: `launcher --check` all four rows ready, "Eye of Providence
+  0.1.4 (release)". PLAY started `hm-gc` as the launcher's child with
+  `--eop .../eye-of-providence-0.1.4-linux-x86_64/lib/libsagas_live_graphics.so`.
+- Seen on screen: the boot logos wait for a Start press; the opening
+  narration on the beach, the title menu ("New Game" / "Continue") and the
+  diary list (two diaries, Spring Day 1, 9:49 and 12:47) read cleanly;
+  loading the second diary puts the player in the farmhouse. In a New Game,
+  Takakura's dialog on the farm reads cleanly. With 0.1.3 all of this text
+  was garbled.
+- Pictures from this run: `docs/screenshots/title.png`, `opening-beach.png`
+  and `farm.png` now hold the 0.1.4 pictures of those scenes (they were
+  development-renderer pictures; the beach and farm ones had garbled text);
+  new: `diary-list.png`, `farmhouse-continue.png`. `launcher.png` is from
+  the same launcher.
+- Not checked on 0.1.4: the village field at dusk (expected clean, as with
+  0.1.3 and with EoP `main` without `ffd4dc9`, but not looked at).
+- Open: the see-through fade is the coarse 40-pixel checker again on 0.1.4
+  (no `ffd4dc9`).
+- Performance: not measured.
