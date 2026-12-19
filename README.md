@@ -1,5 +1,9 @@
 # Harvest Moon: A Wonderful Life · GameCube to Linux
 
+
+If you stumbled upon this you are viewing a live experiment! Hopefully your favorite games will be finished by us or others (feel free to fork!)
+Windows and Android come soon. Visit us @ nimbusrecomp.org
+
 A native static-recompilation port of **Harvest Moon: A Wonderful Life**
 (GameCube, `GYWEE9`, USA, revision 0) built with the TNRP method: the game's
 PowerPC code is lifted ahead of time to C (**Nimbus Lifter Kit 07**) and
