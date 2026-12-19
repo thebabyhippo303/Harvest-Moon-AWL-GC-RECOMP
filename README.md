@@ -265,7 +265,7 @@ display) for the given number of fields, with the three REL images
 | `scripts/hmdisc.py` | Disc check, archive import, banner |
 | `scripts/gate.sh` | Source gate: EoP required, no emulator path, no game data |
 | `tests/smoke.sh` | Headless smoke run |
-| `third_party/hashi/` | Vendored Hashi components (MIT): `gc-dev` (DTK, memory card, SRAM) and `gc-cheats` |
+| `third_party/hashi/` | Vendored Hashi components (GPL-3.0): `gc-dev` (DTK, memory card, SRAM) and `gc-cheats` |
 | `third_party/fonts/` | The DejaVu font license |
 | `docs/STATUS.md` | What is verified, what is open |
 
@@ -343,8 +343,8 @@ see-through fade is still the coarse checker.
 ## License and provenance
 
 The host, scripts, launcher and documents are **GPL-3.0-only** (`LICENSE`).
-The vendored Hashi components keep their MIT notice
-(`third_party/hashi/LICENSE-MIT.txt`); the IPL font is drawn from DejaVu Sans
+The vendored Hashi components are GPL-3.0, as upstream Hashi now is
+(`third_party/hashi/LICENSE`); the IPL font is drawn from DejaVu Sans
 (`third_party/fonts/DejaVu-LICENSE`). Nimbus Lifter (pinned Kit 07 commit),
 Eye of Providence (0.1.5 release) and the game disc are not bundled and stay
 under their own terms. No emulator code is used. Exact revisions, digests and

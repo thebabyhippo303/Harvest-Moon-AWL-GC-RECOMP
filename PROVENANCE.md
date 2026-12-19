@@ -84,8 +84,8 @@ repository is GPL-3.0-only unless a file says otherwise.
 ## Borrowed components (copied, with notices preserved)
 
 - **Hashi `gc-dev`** (`third_party/hashi/components/gc-dev/`): DTK ADPCM
-  decoder, memory-card format/checksum/flash-id, SRAM defaults. MIT,
-  `third_party/hashi/LICENSE-MIT.txt`.
+  decoder, memory-card format/checksum/flash-id, SRAM defaults. GPL-3.0,
+  `third_party/hashi/LICENSE`.
 - **Hashi `gc-cheats`** (`third_party/hashi/components/gc-cheats/`): vendored
   (Action Replay `.ini` decrypt/apply); linked but not applied by the host.
   MIT, same notice file. Its test fixtures keep their own `.license`
@@ -107,3 +107,11 @@ repository is GPL-3.0-only unless a file says otherwise.
 - **Dolphin**, run headless as the reference to compare the intro, the boot
   block, the arena and the memory card (owner's tool mirror,
   `tools/gc-reference/dolphin_frames.sh`). No Dolphin code is used.
+
+## Hashi
+
+`third_party/hashi` holds Hashi components (`gc-dev`: memory card, DTK, SRAM;
+`gc-cheats`). Upstream, https://github.com/thebabyhippo303/hashi-lib, is now
+licensed GPL-3.0 (its `LICENSE` at `5759a7031c9cbeef36b8af0333ca1bca4ca06981`,
+copied to `third_party/hashi/LICENSE`); its source files still carry the MIT SPDX
+header they had, as the copies here do.
