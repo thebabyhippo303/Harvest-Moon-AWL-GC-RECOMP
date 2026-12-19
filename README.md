@@ -64,7 +64,7 @@ sudo apt-get install build-essential git cmake ninja-build clang-20 python3 pyth
 ## Quick start
 
 ```sh
-# 1. Once: download Eye of Providence 0.1.4 (checksum pinned), build the host,
+# 1. Once: download Eye of Providence 0.1.5 (checksum pinned), build the host,
 #    unpack and check your disc, lift and compile the game (all into ../work).
 scripts/setup.sh "/path/to/your/Harvest Moon disc or archive"
 
@@ -92,7 +92,7 @@ To build Eye of Providence from source instead of downloading the release,
 run `EOP_FROM_SOURCE=1 scripts/setup.sh …` (see its `BUILD.md`; about half an
 hour). `EOP_DIR=CHECKOUT` uses a checkout you already built, and
 `EOP_LIB=/path/to/libsagas_live_graphics.so` a library you already have.
-The source build checks out the same tag as the release (`v0.1.4`).
+The source build checks out the same tag as the release (`v0.1.5`).
 
 ### Launcher
 
@@ -342,6 +342,6 @@ The host, scripts, launcher and documents are **GPL-3.0-only** (`LICENSE`).
 The vendored Hashi components keep their MIT notice
 (`third_party/hashi/LICENSE-MIT.txt`); the IPL font is drawn from DejaVu Sans
 (`third_party/fonts/DejaVu-LICENSE`). Nimbus Lifter (pinned Kit 07 commit),
-Eye of Providence (0.1.4 release) and the game disc are not bundled and stay
+Eye of Providence (0.1.5 release) and the game disc are not bundled and stay
 under their own terms. No emulator code is used. Exact revisions, digests and
 borrowed components are in `PROVENANCE.md`.
