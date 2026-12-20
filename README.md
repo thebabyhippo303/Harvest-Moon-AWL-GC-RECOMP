@@ -118,7 +118,7 @@ Install `../work/android/hm-awl.apk`, copy your uncompressed disc image and `../
 
 - **SETUP:** four rows (`Disc`, `Renderer`, `Host`, `Game`). **Choose disc…** accepts ISO, NKit ISO, GCM, or archives (unpacked once into `../work/disc/`); cover art is read from your disc's banner.
 - **Controller menu:** selects a single controller button to open the Eye of Providence menu (`Back + Start` always opens it too).
-- **Quick states & saves:** `F5` saves state, `F7` reloads newest state (tied to the exact core build). Keep long-term farm progress in the **in-game diary** (`../work/saves/GYWEE9-A.raw`).
+- **Quick states & saves:** `F5` saves state, `F7` reloads newest state (v2 states on `Kami 8694df3` preserve preloaded TMEM across cold restarts on both Linux and Windows; tied to the exact core build). Keep long-term farm progress in the **in-game diary** (`../work/saves/GYWEE9-A.raw`).
 - **Diagnostics:** `launcher.py --check` prints readiness without opening a window.
 
 ## Controls
@@ -177,7 +177,16 @@ default. It is independent of the scheduler idle loop.
 
 The lift marks the entry to `SelectThread` at `0x801B6E7C`. Linux, Windows, and Android pass `0x801B6FC8:-21320` from `lift/idle.txt` to `kami-gc` — the inner run-queue check. After verifying the three instructions in memory, the host skips idle spins while the queue is empty and interrupts are enabled, rechecking queue and interrupts after every event. Loading a state clears the idle latch.
 
-The host reuses the existing GX buffer for complete draws and keeps a scratch buffer for draws spanning flushes. Android shares one mapped copy of the core across `main.dol` and all three REL scene placements (`12,020 → 13` jump slots, `5,907 → 0` lifted-function slots on `arm64-v8a`). A matched gameplay performance comparison is still pending.
+The host reuses the existing GX buffer for complete draws and keeps a scratch buffer for draws spanning flushes. Android shares one mapped copy of the core across `main.dol` and all three REL scene placements (`12,020 → 13` jump slots, `5,907 → 0` lifted-function slots on `arm64-v8a`). ### Android arm64 B2 Check (Retroid Pocket 5 · `psfast` + `-O3` + Cold Split, Checked Memory)
+
+Matched live-driving `4,000 Hz` PMU comparison on the outdoor farm (locked `30.0 FPS` / `100%` speed, `Kami 66909d0`, zero ART `libsigchain` traps with fastmem disabled):
+
+| Metric | Baseline A | B2 (`psfast` + `-O3` + Cold Split) | Delta |
+| :--- | :---: | :---: | :---: |
+| **CPU load / Max headroom** | `66%` / `152%` | `48%` / `209%` | **`+37.5%` headroom** |
+| **Out-of-line runtime helpers (`SDLThread`)** | `14.86%` | `1.85%` | **`8.0×` lower** |
+
+*Android fastmem is disabled by default because ART's `libsigchain` intercepts every `SIGSEGV` MMIO/EFB fault with `rt_sigprocmask`. Windows x64 and desktop also default to checked memory (`HM_FASTMEM=0`). An opt-in verified `--retrace-wait 0x8000AD14` path (`6731f6b`) targets the remaining `~13.8%` 30 FPS retrace spin loop.*
 
 ## Replay, Diagnostics & Environment Variables
 
@@ -236,7 +245,7 @@ scripts/gate.sh                               # EoP required, no emulator path, 
 - **T+4h12m–5h10m** — Save/load working and verified in Dolphin.
 - **T+6h02m–6h50m** — Barn, valley, sleeping/bedtime save, FST/arena/boot-block alignment, TV news.
 - **T+7h27m–11h04m** — Dusk field artifact bisected to `ffd4dc9` (reverted); EoP `0.1.4` released and launcher-verified.
-- **2026-12-20** — Multi-REL Windows x64 + Android arm64 builders landed; desktop and Android migrated to shared **`Kami-No-Shinden` `3a2ebd5`** (`c60a0a4`).
+- **2026-12-20** — Multi-REL Windows x64 + Android arm64 builders landed; desktop and Android migrated to shared **`Kami-No-Shinden` `8694df3`** (`c60a0a4`).
 
 ## Changes Made to Eye of Providence
 
