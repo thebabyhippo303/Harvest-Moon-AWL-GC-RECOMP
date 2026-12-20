@@ -16,7 +16,7 @@
 # Direct GX profile (lift/dgx.json) was checked by the lifter's dgx_game.py
 # against Dragon Ball Z: Sagas (the same 2003 SDK GXBegin).
 #
-# The core is compiled at -O2 (HM_OPT=O0..O3 overrides; the lifter's own
+# The core is compiled at -O3 (HM_OPT=O0..O3 overrides; the lifter's own
 # default is O0, a debugging build).
 #
 # Inputs decided by tools, not by eye: the lifter reads the disc, finds the
