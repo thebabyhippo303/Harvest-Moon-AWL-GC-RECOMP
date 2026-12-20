@@ -35,14 +35,25 @@ if [ $# -gt 0 ]; then
   DISC="$(python3 -I "$ROOT/scripts/hmdisc.py" import "$1")"
   echo "== lift (Nimbus Lifter Kit 07, pinned)"
   if ls "$WORK"/ppc/native/*.so >/dev/null 2>&1; then
-    # an existing lift is kept only when it is what make_core.sh builds today
-    OPT="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("optimization", "?"))' "$WORK/ppc/result.json" 2>/dev/null || echo "?")"
-    if [ "$OPT" != "${HM_OPT:-O3}" ]; then
-      echo "setup: $WORK/ppc was lifted at -$OPT; this version builds -${HM_OPT:-O3}." >&2
-      echo "setup: remove $WORK/ppc and run setup again to re-lift (a few minutes)." >&2
-      exit 1
+    # Both release levels are playable. An explicitly requested level or a
+    # change of memory mode only needs a relink from cached portable source.
+    read -r OPT FAST < <(python3 -IB - "$WORK/ppc/result.json" <<'PYCORE'
+import json,sys
+try:
+    with open(sys.argv[1]) as f:
+        data = json.load(f)
+except (OSError, ValueError):
+    data = {}
+print(data.get("optimization") or "?", int(bool(data.get("fastmem"))))
+PYCORE
+)
+    if { [ "$OPT" != O2 ] && [ "$OPT" != O3 ]; } ||
+       { [ -n "${HM_OPT:-}" ] && [ "$OPT" != "$HM_OPT" ]; } ||
+       [ "$FAST" != "${HM_FASTMEM:-0}" ]; then
+      python3 -IB "$ROOT/scripts/make_core.py" "$DISC"
+    else
+      echo "setup: core already lifted in $WORK (-$OPT)"
     fi
-    echo "setup: core already lifted in $WORK (-$OPT)"
   else "$ROOT/scripts/make_core.sh" "$DISC"; fi
   echo "setup: done. Play with scripts/launcher.sh, or scripts/run.sh"
 else

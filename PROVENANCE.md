@@ -9,7 +9,7 @@ repository is GPL-3.0-only unless a file says otherwise.
 ## Shared GameCube host
 
 Linux, Windows and Android build the same
-[Kami-No-Shinden revision](https://github.com/thebabyhippo303/Kami-No-Shinden/tree/6731f6b16d77913246e83e4bb95c96de755bf1b8).
+[Kami-No-Shinden revision](https://github.com/thebabyhippo303/Kami-No-Shinden/tree/8694df3e9df9e67e0264fb220f055ea1f6aca771).
 `scripts/kami.py` checks the paths and contents of the source tree before
 use. The Windows archive includes the matching host source under
 `app/Kami-No-Shinden`. For local development, `KAMI_HOST_DIR` can select a
@@ -156,3 +156,11 @@ Support for multiple images comes from the GPL-3.0-only
 For Harvest Moon the staging step also extracts the dependency named in
 the two scene profiles. This keeps all three module placements available
 to the linker, including when the emission runs in WSL.
+
+## Code generation
+
+The staged paired-single pass and image builder are adapted from the
+[GPL-3.0-only GameCube template](https://github.com/thebabyhippo303/Beyblade-GC-Ember1.1-Template/commit/fc110cdae561d1a0d57dc04056b7f25b0de88d7e).
+They compile a separate view of the generated sources. They leave the
+original lift intact. Optional unstripped libraries contain game-derived
+code and stay with the local build.
