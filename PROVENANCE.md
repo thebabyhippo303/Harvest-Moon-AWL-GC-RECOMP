@@ -21,16 +21,16 @@ repository is GPL-3.0-only unless a file says otherwise.
 
 ## Lift (pinned Nimbus Lifter)
 
-- Nimbus Lifter (Kit 07), commit `c88fc7143bd231727871bfa7aaf6c026b3c6cd3a`
+- Nimbus Lifter (Kit 07), commit `70c9e2c9b58d974e8929e955878f051981de7795`
   (pinned by `scripts/make_core.sh`):
-  https://github.com/thebabyhippo303/Nimbus-Lifter/tree/c88fc7143bd231727871bfa7aaf6c026b3c6cd3a
+  https://github.com/thebabyhippo303/Nimbus-Lifter/tree/70c9e2c9b58d974e8929e955878f051981de7795
 - Command: `nimbus-lift --profile lift-profile.json --input <disc.iso>
   --out <work>/ppc --compile --opt O2 --jobs N` (`scripts/make_core.sh`).
 - One module, `GYWEE9.so`: `main.dol` plus REL images lifted for the address
   the game links each at (`lift/lift-profile.json`): `wlp1.rel` at
   `0x8035CFA0` (`rel2_`) and at `0x8097CE40` (`rel2b_`), `wlp2.rel` at
   `0x8097CE40` (`rel3b_`). `wlp0.rel` is not lifted yet.
-- Recorded results (`docs/STATUS.md`): the first core, 12,191 guest
+- Earlier results with Kit 07 revision `c88fc71` (`docs/STATUS.md`): the first core, 12,191 guest
   functions, 230 compile units, 11 minutes on the gaming desktop; `rel2_`
   1,355 functions; `rel3b_` 889 functions; the core used for the recorded
   play is `09506c10…`. Full digests were not recorded in this repository.
@@ -43,13 +43,11 @@ repository is GPL-3.0-only unless a file says otherwise.
 ## Renderer (required, no fallback)
 
 - Eye of Providence: https://github.com/thebabyhippo303/eye-of-providence
-- Release used by setup: **0.1.4** Linux release, a GitHub pre-release
-  (https://github.com/thebabyhippo303/eye-of-providence/releases/tag/v0.1.4,
-  tag commit `c0dd6c3daf0f74c8ac731071de3ef3f93c670fcd`), tarball
-  `eye-of-providence-0.1.4-linux-x86_64.tar.gz` SHA-256
-  `6c8d4ec6a961226e4a9200025a48833f2ba327dd0a6d263cfaf241ea9ca844d8`
-  (pinned in `scripts/build_eop.sh`). It is 0.1.3 plus `8d5b4ef`, `09f3cde`
-  (TMEM preloads) and `b6b670d` (NaN light attenuation).
+- Linux setup downloads [Eye of Providence 0.1.7](https://github.com/thebabyhippo303/eye-of-providence/releases/tag/v0.1.7)
+  at commit `340f33740e2a06bfb231335857808e48faa7e612`. The SHA-256 of
+  `eye-of-providence-0.1.7-linux-x86_64.tar.gz` is
+  `ea74ce409f82907837926d9fe31f11786a188b437f9a3e8efc8e5474760cd87a`.
+  The setup script verifies it before extracting the library.
 - `ffd4dc9` (hand-set texcoord scale) is not in 0.1.4: it was reverted on
   EoP `main` as `2ed54ae` until its rule is right. It fixed the see-through
   fade but broke this game's village field at dusk (one draw samples a

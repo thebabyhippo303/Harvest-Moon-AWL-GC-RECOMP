@@ -68,7 +68,7 @@ sudo apt-get install build-essential git cmake ninja-build clang-20 python3 pyth
 ## Quick start
 
 ```sh
-# 1. Once: download Eye of Providence 0.1.6 (checksum pinned), build the host,
+# 1. Once: download Eye of Providence 0.1.7 (checksum pinned), build the host,
 #    unpack and check your disc, lift and compile the game (all into ../work).
 scripts/setup.sh "/path/to/your/Harvest Moon disc or archive"
 
@@ -96,7 +96,7 @@ To build Eye of Providence from source instead of downloading the release,
 run `EOP_FROM_SOURCE=1 scripts/setup.sh …` (see its `BUILD.md`; about half an
 hour). `EOP_DIR=CHECKOUT` uses a checkout you already built, and
 `EOP_LIB=/path/to/libsagas_live_graphics.so` a library you already have.
-The source build checks out the same tag as the release (`v0.1.6`).
+The source build checks out the same tag as the release (`v0.1.7`).
 
 ### Launcher
 
@@ -335,10 +335,10 @@ bundled trial scene renders pixel-identical to 0.1.3.
   says 512x512, a leftover scale, so the copy is sampled far outside its own
   coordinates. It stays out until its rule is right.
 
-The scripts pin the **Eye of Providence 0.1.6** Linux release (tag commit `d5b8fdf`,
-tarball SHA-256 in `scripts/build_eop.sh`). The play above was on 0.1.4,
-which is 0.1.3 plus `8d5b4ef`, `09f3cde` and `b6b670d`: with it the text reads
-cleanly and the see-through fade is still the coarse checker. 0.1.6's one change, a texture copy sampled through a larger descriptor placed at its top-left, was made for the Budokai shadows; this game was not re-run on 0.1.6.
+Setup uses **Eye of Providence 0.1.7** for Linux. The older 0.1.4
+launcher run established the text fix and showed a coarse checker during
+the see-through fade. See [the test record](docs/STATUS.md) for the scenes
+and the renderer versions used in each run.
 
 ## License and provenance
 
@@ -346,6 +346,6 @@ The host, scripts, launcher and documents are **GPL-3.0-only** (`LICENSE`).
 The vendored Hashi components are GPL-3.0, as upstream Hashi now is
 (`third_party/hashi/LICENSE`); the IPL font is drawn from DejaVu Sans
 (`third_party/fonts/DejaVu-LICENSE`). Nimbus Lifter (pinned Kit 07 commit),
-Eye of Providence (0.1.6 release) and the game disc are not bundled and stay
+Eye of Providence (0.1.7 release) and the game disc are not bundled and stay
 under their own terms. No emulator code is used. Exact revisions, digests and
 borrowed components are in `PROVENANCE.md`.
