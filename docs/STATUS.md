@@ -294,3 +294,13 @@ The Android launcher builds for arm64 with API 30 or newer. Its APK
 contains the host and Eye of Providence 0.1.8. The disc and native game
 module are separate inputs. The Android signature and package alignment
 checks passed. Device play and save results are recorded separately.
+
+### Linux launcher, December 20
+
+A fresh build with Nimbus Lifter 70c9e2c produced a Linux module with
+12,191 main functions and three additional images (1,355, 1,355 and 889
+functions). The launcher started the USA disc on Eye of Providence 0.1.7.
+New Game created an independent memory card. F5 saved field 6187 on the
+beach. After advancing the dialogue, F7 restored that field and the
+earlier line. The farm tour reached the barn and tool shed. The process
+then received a termination signal before the in-game diary check.

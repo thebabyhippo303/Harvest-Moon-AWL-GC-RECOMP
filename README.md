@@ -1,8 +1,9 @@
-# Harvest Moon: A Wonderful Life · GameCube to Linux
+# Harvest Moon: A Wonderful Life · GameCube
 
-
-If you stumbled upon this you are viewing a live experiment! Hopefully your favorite games will be finished by us or others (feel free to fork!)
-Windows and Android come soon. Visit us @ nimbusrecomp.org
+The Linux port is playable. Windows x64 and Android arm64 builds are in
+testing. This is a single-player port of the USA revision 0 disc. Bring
+your own copy of the game. The [test record](docs/STATUS.md) distinguishes
+what has run on each platform.
 
 A native static-recompilation port of **Harvest Moon: A Wonderful Life**
 (GameCube, `GYWEE9`, USA, revision 0) built with the TNRP method: the game's
@@ -32,8 +33,8 @@ laptop), played live with the keyboard on 2026-12-18. Which renderer each
 came from:
 
 - The first five (title, beach, Takakura at the fence, diary list,
-  farmhouse) are from **Eye of Providence 0.1.4**, the release the scripts
-  download, started from the launcher. The performance overlay (F3) was on;
+  farmhouse) are from **Eye of Providence 0.1.4**, the release used for that
+  launcher run. The performance overlay (F3) was on;
   its readings are not a measurement.
 - Takakura on the path, the village, the first morning and outside at dawn
   are from development builds of EoP `main` with the TMEM fix, before
@@ -42,7 +43,17 @@ came from:
   EoP `main` with `ffd4dc9`. With 0.1.4 the fade is still the coarse
   checker; see "Changes made to Eye of Providence".
 
-## No game code or assets are in this repository
+## Launcher
+
+![The Linux launcher with a verified disc, controller menu selector and ready core](docs/screenshots/launcher-017.webp)
+
+**PLAY** starts the game. **Controller menu** selects a button for the
+Eye of Providence menu. Back + Start also opens the menu. On the keyboard
+press F5 to save the current state and F7 to reload the newest one. Keep
+your farm progress in the in-game diary. A state depends on the exact
+core that produced it, while the diary is stored on the memory card.
+
+## Supply your own disc
 
 You need your own disc of the USA release, revision 0 (`GYWEE9`): a plain
 ISO, an NKit ISO, or the 7z/zip archive it came in. Setup checks the game ID
@@ -50,7 +61,37 @@ and the SHA-256 of its `main.dol`. Everything made from the disc (the lifted
 C, the compiled core, saves, renderer caches) is written to `../work` next to
 this checkout and is never committed (see `.gitignore`).
 
-## Requirements
+## Windows x64
+
+Install Python 3 with Tcl/Tk. From the extracted package, open
+`PLAY.cmd`. From source, use `scripts\launcher.cmd`. Choose the disc,
+then click **Set up**. The Windows build uses LLVM-MinGW and the pinned
+public Nimbus Lifter to generate a DLL locally. Plain ISO files require
+no archive extractor. For a supplied build, place the matching
+`GYWEE9.dll` in `work/GYWEE9/core` next to the package's `app` directory.
+Use only a core you built or trust. The host loads it as native code.
+
+## Android arm64
+
+The launcher targets Android 11 or newer. To build it on Linux, set
+`ANDROID_NDK` to NDK r29, `ANDROID_BUILD_TOOLS` to build-tools 35,
+`ANDROID_JAR` to the API 35 platform jar and `JAVA_HOME` to a JDK 17+
+installation. Run these commands in the checkout.
+
+```sh
+android/build.sh
+android/make_core.sh /path/to/your-disc.iso
+```
+
+Install `../work/android/hm-awl.apk`. Copy your disc image and
+`../work/GYWEE9/android-core/GYWEE9.so` to the handheld. Use **Choose disc**
+and **Choose core** in the launcher. Choose an uncompressed disc image
+on the device. The launcher retains access to the disc, copies the
+selected library into app storage, and keeps saves in the app's data.
+Install updates in place to keep them. If you build the APK yourself,
+retain the signing files in the Android work folder for future updates.
+
+## Linux requirements
 
 - Linux x86-64 with a Vulkan driver (the renderer needs `libvulkan.so.1`,
   `libpng16` and `libfreetype`; see EoP's `REQUIREMENTS.txt`).
@@ -65,7 +106,7 @@ sudo apt-get install build-essential git cmake ninja-build clang-20 python3 pyth
   gir1.2-gtk-3.0 p7zip-full curl libvulkan1 libpng16-16t64 libfreetype6
 ```
 
-## Quick start
+## Linux quick start
 
 ```sh
 # 1. Once: download Eye of Providence 0.1.7 (checksum pinned), build the host,
@@ -179,7 +220,7 @@ Open or not yet verified:
   context pointers, time words); the font archive mounts 0x80 bytes lower
   than on the reference.
 - Route replays are exact only with a warm renderer shader cache.
-- Not tried: a second controller, Windows/Android, netplay, the performance
+- The original game is single-player. The remaining checks include the performance
   pass. Nobody has listened to the audio for quality.
 
 `docs/STATUS.md` has the exact record, with the addresses and probes.

@@ -26,13 +26,23 @@ ROOT = Path(__file__).resolve().parents[1]
 WORK = Path(os.environ.get("HM_WORK") or ROOT.parent / "work")
 sys.path.insert(0, str(ROOT / "scripts"))
 import hmdisc  # noqa: E402
+import run as hmrun  # noqa: E402
+WINDOWS = os.name == "nt"
 
 SETTINGS = WORK / "launcher-settings.json"
 EOP_USER = WORK / "eop" / "user"
 REPO_URL = "https://github.com/thebabyhippo303/Harvest-Moon-AWL-GC-RECOMP"
-DEFAULTS = {"disc": "", "scale": 2, "fullscreen": False, "vsync": False, "overlay": True, "volume": 100}
+DEFAULTS = {"disc": "", "pad_menu": "guide", "scale": 2, "fullscreen": False, "vsync": False, "overlay": True, "volume": 100}
 SCALES = [(1, "1x  640 x 480 (original)"), (2, "2x  1280 x 960"), (3, "3x  1920 x 1440"),
           (4, "4x  2560 x 1920"), (5, "5x  3200 x 2400"), (6, "6x  3840 x 2880")]
+PAD_MENUS = [
+    ("guide", "Guide / Home (default)"),
+    ("back", "Back / View / Select"),
+    ("leftstick", "Left stick (L3)"),
+    ("rightstick", "Right stick (R3)"),
+    ("misc1", "Share / Capture"),
+    ("none", "Back + Start only"),
+]
 CONTROLS = [
     ("Keyboard", "GameCube"),
     ("Arrow keys", "Control stick  (walk)"),
@@ -47,17 +57,36 @@ CONTROLS = [
     ("F1", "Renderer menu: video, audio, controls, saves"),
     ("F3", "Performance overlay"),
     ("F11", "Full screen"),
+    ("F5 / F7", "Save state / load newest state"),
+    ("Back + Start", "Open the in-game menu"),
 ]
 LAUNCH_TIP = ("Save in the diary by the bed; Continue on the title screen loads it. "
-              "A controller works too.")
+              "On a controller or Steam Deck, Back + Start opens the menu.")
+PAD_MENU_TIP = ("Single controller button that opens the in-game Eye of Providence menu. "
+                "Pressing Back (View/Select) + Start together always opens it too.")
+
+
+
+def read_renderer_pad_menu():
+    """The padkey:menu button saved in Eye of Providence's settings.ini, if any."""
+    path = EOP_USER / "settings.ini"
+    if path.is_file():
+        for line in path.read_text(errors="replace").splitlines():
+            if line.startswith("padkey:menu="):
+                return line.split("=", 1)[1].strip()
+    return ""
 
 
 def load_settings():
     s = dict(DEFAULTS)
     try:
-        s.update(json.loads(SETTINGS.read_text()))
+        saved = json.loads(SETTINGS.read_text())
+        if isinstance(saved, dict):
+            s.update(saved)
     except (OSError, ValueError):
         pass
+    # A controller rebind from the renderer also applies on the first launcher run.
+    s["pad_menu"] = read_renderer_pad_menu() or s.get("pad_menu") or "guide"
     if not s.get("disc"):  # the disc setup.sh staged, as run.sh uses it
         staged = sorted([*(WORK / "disc").glob("*.iso"), *(WORK / "disc").glob("*.gcm")])
         if staged:
@@ -71,6 +100,8 @@ def save_settings(s):
 
 
 def find_eop():
+    if WINDOWS:
+        return hmrun.renderer_library(WORK)
     cands = [os.environ.get("EOP_LIB", ""),
              # the newest downloaded release first (version order: 0.1.10 after 0.1.9)
              *sorted(map(str, WORK.glob("eye-of-providence-*-linux-x86_64/lib/libsagas_live_graphics.so")),
@@ -90,29 +121,32 @@ def core_symbols_ok(core):
         try:
             out = subprocess.run(["nm", "-D", "--defined-only", str(core)], capture_output=True, text=True).stdout
             names = {line.split()[-1] for line in out.splitlines() if line.split()}
-            _core_cache[key] = "nimbus_gx_stream" in names
+            _core_cache[key] = all(s in names for s in ("nimbus_gx_stream", "rel2_nimbus_get_module",
+                                                      "rel2b_nimbus_get_module", "rel3b_nimbus_get_module"))
         except OSError:
             _core_cache[key] = True  # no nm: run.sh decides
     return _core_cache[key]
 
 
 def find_core():
-    cores = sorted((WORK / "ppc" / "native").glob("*.so"))
-    return cores[0] if cores and core_symbols_ok(cores[0]) else None
+    core = hmrun.game_core(WORK, hmdisc.GAME_ID)
+    if not core or not core.is_file():
+        return None
+    return core if WINDOWS or core_symbols_ok(core) else None
 
 
 def lift_optimization():
     """The compiler optimisation of the lift in work/ppc ("O0".."O3"), or None if unknown."""
     try:
-        return json.loads((WORK / "ppc" / "result.json").read_text()).get("optimization")
+        return json.loads(((WORK / hmdisc.GAME_ID if WINDOWS else WORK) / "ppc" / "result.json").read_text()).get("optimization")
     except (OSError, ValueError):
         return None
 
 
 def renderer_name(lib):
     for part in lib.parts:
-        if part.startswith("eye-of-providence-") and part.endswith("-linux-x86_64"):
-            return f"Eye of Providence {part[len('eye-of-providence-'):-len('-linux-x86_64')]} (release)"
+        if part.startswith("eye-of-providence-") and part.endswith(("-linux-x86_64", "-windows-x86_64")):
+            return f"Eye of Providence {part[len('eye-of-providence-'):].split('-')[0]} (release)"
     return f"Eye of Providence (local build: {lib.parents[5].name if len(lib.parents) > 5 else lib.parent})"
 
 
@@ -133,17 +167,13 @@ def check_disc(path):
 
 def status(settings):
     disc_ok, disc_msg = check_disc(settings.get("disc"))
-    host = ROOT / "build" / "hm-gc"
+    host = hmrun.host_program()
     core, eop = find_core(), find_eop()
     return {
         "disc": (disc_ok, disc_msg),
         "renderer": (eop is not None, renderer_name(eop) if eop else "Eye of Providence not installed (Set up)"),
-        "host": (host.is_file(), "built" if host.is_file() else "not built (Set up)"),
-        "game": (core is not None, ("lifted: one core (main.dol and the REL modules)" if lift_optimization() == "O2"
-                                    else f"lifted at -{lift_optimization() or 'O?'}, a slow build: remove work/ppc, then Set up"
-                                    ) if core else
-                 "an older lift: remove work/ppc, then Set up"
-                 if any((WORK / "ppc" / "native").glob("*.so")) else "not lifted yet (Set up)"),
+        "host": (bool(host), "built" if host else "not built (Set up)"),
+        "game": (core is not None, f"Native core: {core.name}" if core else "Choose the disc and run Set up"),
     }
 
 
@@ -161,9 +191,33 @@ def write_renderer_settings(s):
         cur.update({k: str(v) for k, v in values.items()})
         path.write_text("".join(f"{k}={v}\n" for k, v in sorted(cur.items())))
     merge(EOP_USER / "settings.ini", {"scale": int(s["scale"]), "fullscreen": int(bool(s["fullscreen"])),
-                                      "vsync": int(bool(s["vsync"])), "audio_volume": int(s["volume"])})
+                                      "vsync": int(bool(s["vsync"])), "audio_volume": int(s["volume"]),
+                                      "padkey:menu": str(s.get("pad_menu") or "guide")})
     rows = int(bool(s["overlay"]))
     merge(EOP_USER / "performance.ini", {k: rows for k in ("fps", "speed", "maximum", "load", "frametime", "vi", "resolution")})
+
+
+def stop_lines(log_text, rc):
+    """What to show when a game ends with an error: the host's crash report or loud stop, else the log's last lines."""
+    lines = log_text.strip().splitlines()
+    for line in reversed(lines):
+        if line.startswith("crash: "):
+            return [line]
+    if rc == 2:  # a loud stop: its reason is the host's last own line
+        for line in reversed(lines):
+            if line.startswith("hm-gc: "):
+                return [line[len("hm-gc: "):]]
+    return lines[-3:]
+
+
+def sync_renderer_settings(s):
+    """Keep in-game menu rebinds of padkey:menu in step when a game closes."""
+    eop_pm = read_renderer_pad_menu()
+    if eop_pm and eop_pm != s.get("pad_menu"):
+        s["pad_menu"] = eop_pm
+        save_settings(s)
+        return True
+    return False
 
 
 def check_main():
@@ -175,18 +229,26 @@ def check_main():
 
 
 def gui_main():
-    import gi
+    if not WINDOWS:
+        try:
+            import gi
+        except ImportError:
+            gi = None
+    if WINDOWS or gi is None:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import launcher_tk
+        return launcher_tk.main(sys.modules[__name__])
     gi.require_version("Gtk", "3.0")
     gi.require_version("GdkPixbuf", "2.0")
     from gi.repository import GdkPixbuf, GLib, Gtk, Gdk
 
     css = b"""
-    window { background: #10131c; color: #e8ecf4; }
-    .card { background: #1a1f2c; border-radius: 12px; padding: 16px; }
+    window { background: #102425; color: #e8ecf4; }
+    .card { background: #193436; border-radius: 12px; padding: 16px; }
     .title { font-size: 20px; font-weight: 800; }
     .sub { color: #9aa4b8; }
     .ok { color: #57d38c; } .bad { color: #ff7a6b; }
-    .play { background: #f5a623; color: #1a1205; font-size: 18px; font-weight: 800; border-radius: 10px; padding: 12px 28px; }
+    .play { background: #f6c665; color: #1a1205; font-size: 18px; font-weight: 800; border-radius: 10px; padding: 12px 28px; }
     .play:disabled { background: #4a4f5c; color: #8a90a0; }
     .ghost { background: transparent; border: 1px solid #3a4256; color: #e8ecf4; border-radius: 8px; }
     """
@@ -279,6 +341,20 @@ def gui_main():
             self.scale.set_active_id(str(self.settings.get("scale", 2)))
             self.scale.connect("changed", lambda c: self.set("scale", int(c.get_active_id())))
             row.pack_end(self.scale, False, False, 0)
+            card.pack_start(row, False, False, 0)
+
+            row = Gtk.Box(spacing=10)
+            row.pack_start(Gtk.Label(label="Controller menu", xalign=0), True, True, 0)
+            self.pad_menu = Gtk.ComboBoxText()
+            for k, text in PAD_MENUS:
+                self.pad_menu.append(k, text)
+            cur_pm = str(self.settings.get("pad_menu") or "guide")
+            if cur_pm not in {k for k, _ in PAD_MENUS}:
+                self.pad_menu.append(cur_pm, f"Custom ({cur_pm})")
+            self.pad_menu.set_active_id(cur_pm)
+            self.pad_menu.set_tooltip_text(PAD_MENU_TIP)
+            self.pad_menu.connect("changed", lambda c: c.get_active_id() and self.set("pad_menu", c.get_active_id()))
+            row.pack_end(self.pad_menu, False, False, 0)
             card.pack_start(row, False, False, 0)
 
             for key, text in (("fullscreen", "Full screen"), ("vsync", "Vertical sync"), ("overlay", "Performance overlay (F3)")):
@@ -420,6 +496,11 @@ def gui_main():
             if self.proc is None or self.proc.poll() is None:
                 return True
             rc = self.proc.returncode
+            if sync_renderer_settings(self.settings):
+                pm = self.settings["pad_menu"]
+                if not self.pad_menu.set_active_id(pm):
+                    self.pad_menu.append(pm, f"Custom ({pm})")
+                    self.pad_menu.set_active_id(pm)
             self.proc = None
             if rc == 0:
                 self.note("Game closed.")

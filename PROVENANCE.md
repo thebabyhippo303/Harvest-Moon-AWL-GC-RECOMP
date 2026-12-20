@@ -128,3 +128,10 @@ release. The APK uses the published Eye of Providence 0.1.8 Android arm64
 archive, verified against the digest pinned in `android/build.sh`. Its
 SDL3 runtime, C++ runtime and graphics library come from that archive.
 The launcher icon is an original vector drawing.
+
+The Windows, Tk and Android build routes reuse the public SBK template.
+Support for multiple images comes from the GPL-3.0-only
+[Beyblade VForce builder](https://github.com/thebabyhippo303/Beyblade-GC-Ember1.1-Template/commit/6148009).
+For Harvest Moon the staging step also extracts the dependency named in
+the two scene profiles. This keeps all three module placements available
+to the linker, including when the emission runs in WSL.

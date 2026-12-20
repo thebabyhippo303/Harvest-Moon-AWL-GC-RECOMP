@@ -33,10 +33,10 @@ if [ -z "$CORE" ]; then
   "$ROOT/scripts/make_core.sh" "$DISC"
   CORE="$(ls "$WORK"/ppc/native/*.so | head -1)"
 fi
-# One core: main.dol. A core from an older lift (no Direct GX hooks) is refused.
+# One core: main.dol plus the three scene placements. A core from an older lift (no Direct GX hooks) is refused.
 if command -v nm >/dev/null; then
   SYMS="$(nm -D --defined-only "$CORE")"
-  for s in nimbus_gx_stream; do
+  for s in nimbus_gx_stream rel2_nimbus_get_module rel2b_nimbus_get_module rel3b_nimbus_get_module; do
     printf '%s\n' "$SYMS" | grep -w "$s" >/dev/null || { echo "run: $CORE is an older lift (no $s); remove $WORK/ppc and run scripts/make_core.sh" >&2; exit 1; }
   done
 fi
