@@ -54,9 +54,10 @@ fi
 # (no --idle yet: this game's idle loop is found from a profile, then named here)
 # --rel-image: wlp1.rel (module 2) at each address the game links it (OSLink base and BSS, read from guest RAM at the
 # stop that named it): at boot, and after the opening (the game loads it wherever its heap has room)
-exec "$HOST" --core "$CORE" \
-  --rel-image "2:0x8035CFA0:0x803C6C40:rel2_" \
-  --rel-image "2:0x8097CE40:0x809E6AE0:rel2b_" \
-  --rel-image "3:0x8097CE40:0x809B74A0:rel3b_" \
+REL_IMAGES=()
+while IFS= read -r spec; do
+  [ -z "$spec" ] || REL_IMAGES+=(--rel-image "$spec")
+done < "$ROOT/lift/rel-images.txt"
+exec "$HOST" --core "$CORE" "${REL_IMAGES[@]}" \
   --disc "$DISC" --eop "$EOP_LIB" \
   --eop-dir "$WORK/eop" --save-dir "$WORK/saves" "$@"

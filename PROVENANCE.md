@@ -122,3 +122,9 @@ save-state machinery and typed graphics updates were adapted from the
 under GPL-3.0-only. This host retains the original Harvest Moon boot layout,
 scene bindings and memory card name. The disc listing test compares every
 file against the launcher reader using a local copy of the game.
+
+Android packaging and the platform entry point adapt the same GPL-3.0-only
+release. The APK uses the published Eye of Providence 0.1.8 Android arm64
+archive, verified against the digest pinned in `android/build.sh`. Its
+SDL3 runtime, C++ runtime and graphics library come from that archive.
+The launcher icon is an original vector drawing.

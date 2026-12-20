@@ -281,3 +281,16 @@
 - Performance: not measured.
 - 2026-12-19 02:35 Eye of Providence 0.1.5 (tag commit `2da1430`, the CPU-written XFB) pinned in `scripts/build_eop.sh`. This game's boot checked on the published 0.1.5 library off screen: no flashed frame.
 - 2026-12-19 08:35 Eye of Providence 0.1.6 (tag commit `d5b8fdf`: a texture copy sampled through a larger texture descriptor sits at its top-left, which puts Budokai's projected shadows back under the fighters) pinned in `scripts/build_eop.sh`. This game was not re-run on 0.1.6.
+
+## Portable host and launcher, December 20, 2026
+
+The Linux x86-64 and Windows x64 hosts compile from the same C++ source.
+The listing from the Linux host matched the Python reader on all 1,660
+regular files of the USA disc. To repeat this check after building the host,
+run `cmake --build build --target disc_listing`, then
+`python3 tests/check_disc.py build/disc_listing GAME.iso`.
+
+The Android launcher builds for arm64 with API 30 or newer. Its APK
+contains the host and Eye of Providence 0.1.8. The disc and native game
+module are separate inputs. The Android signature and package alignment
+checks passed. Device play and save results are recorded separately.
