@@ -17,6 +17,7 @@ OUT="$WORK/android"
 B="$OUT/build"
 : "${ANDROID_NDK:?set ANDROID_NDK}" "${ANDROID_BUILD_TOOLS:?set ANDROID_BUILD_TOOLS}" "${ANDROID_JAR:?set ANDROID_JAR}"
 : "${JAVA_HOME:?set JAVA_HOME}"
+export PATH="$JAVA_HOME/bin:$PATH"
 KEYSTORE="${HM_KEYSTORE:-$OUT/hm-awl-release.keystore}"
 mkdir -p "$OUT" "$B"
 
@@ -55,6 +56,10 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 import re, sys
 root = ET.Element("resources")
+idle = Path(sys.argv[1]).with_name("idle.txt").read_text().strip()
+if not re.fullmatch(r"0x[0-9a-fA-F]{8}:-?[0-9]+", idle):
+    raise SystemExit("Invalid scheduler idle address")
+ET.SubElement(root, "string", name="idle_spec").text = idle
 array = ET.SubElement(root, "string-array", name="rel_images")
 for spec in Path(sys.argv[1]).read_text().split():
     if not re.fullmatch(r"[0-9]+:0x[0-9a-fA-F]+:0x[0-9a-fA-F]+:[A-Za-z0-9_]+", spec):

@@ -227,12 +227,18 @@ Open or not yet verified:
 
 ## Performance
 
-The performance pass has not been done for this game. No frame rate or
-frame-time figure has been measured or recorded yet, and no overlay reading
-was written down. The host carries the performance features of the Beyblade
-and Super Mario Sunshine ports (deterministic GPU sync, thread placement,
-2 MiB pages, the `-O2` core), but this game's idle loop is not found yet, so
-`scripts/run.sh` passes no `--idle`.
+The lift marks the entry to `SelectThread` at `0x801B6E7C`. The Linux,
+Windows and Android launchers pass `0x801B6FC8:-21320` from
+`lift/idle.txt` to the host. This is the inner run-queue check. The host
+checks the three instructions in memory before it enables the shortcut.
+It can then advance to the next scheduled event while the queue is empty
+and interrupts are enabled. It rechecks the queue and interrupt sources
+after each event. Loading a state clears the idle latch.
+
+The host uses the existing GX buffer for complete draws and keeps a
+scratch buffer for draws that span flushes. Android shares one mapping
+of the core across the main executable and the three scene placements.
+A matched gameplay performance comparison is still pending.
 
 ## Replay and diagnostics
 

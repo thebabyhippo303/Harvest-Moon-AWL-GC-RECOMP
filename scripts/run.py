@@ -99,8 +99,8 @@ def command(disc_arg=None, extra=()):
     argv = [str(host), "--core", str(core)]
     for spec in (ROOT / "lift" / "rel-images.txt").read_text().split():
         argv += ["--rel-image", spec]
-    if os.environ.get("HM_IDLE"):
-        argv += ["--idle", os.environ["HM_IDLE"]]
+    idle = os.environ.get("HM_IDLE") or (ROOT / "lift" / "idle.txt").read_text().strip()
+    argv += ["--idle", idle]
     argv += ["--disc", disc, "--eop", str(eop), "--eop-dir", str(work / "eop"), "--save-dir", str(saves), *extra]
     return argv, None
 

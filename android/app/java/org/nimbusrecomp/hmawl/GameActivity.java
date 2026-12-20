@@ -46,6 +46,7 @@ public class GameActivity extends SDLActivity {
         a.add("--eop"); a.add(new File(getApplicationInfo().nativeLibraryDir, "libsagas_live_graphics.so").getPath());
         a.add("--eop-dir"); a.add(new File(work, "eop").getPath());
         a.add("--save-dir"); a.add(Paths.saves(this, game).getPath());
+        a.add("--idle"); a.add(getString(R.string.idle_spec));
         for (String placement : getResources().getStringArray(R.array.rel_images)) {
             a.add("--rel-image");
             a.add(placement);

@@ -4,6 +4,7 @@
   "id": "GYWEE9",
   "options": {
     "gx_profile": "dgx.json",
+    "yield_points": ["0x801B6E7C"],
     "images": [
       {
         "member": "wlp1.rel",

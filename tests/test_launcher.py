@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Launcher checks use disposable paths. No game files are required."""
+import json
 import os
 from pathlib import Path
 import sys
@@ -20,7 +21,7 @@ class LauncherTest(unittest.TestCase):
         self.work.mkdir()
         for ctx in (patch.multiple(ui, WORK=self.work, SETTINGS=self.work / "prefs.json",
                                    EOP_USER=self.work / "eop/user"),
-                    patch.dict(os.environ, {"HM_WORK": str(self.work), "HM_CORE": "", "EOP_LIB": ""})):
+                    patch.dict(os.environ, {"HM_WORK": str(self.work), "HM_CORE": "", "EOP_LIB": "", "HM_IDLE": ""})):
             ctx.start()
             self.addCleanup(ctx.stop)
 
@@ -54,6 +55,14 @@ class LauncherTest(unittest.TestCase):
              patch.object(run, "renderer_library", return_value="renderer"):
             argv, why = run.command("game.iso")
             self.assertIsNone(why)
+            pc, sda = argv[argv.index("--idle") + 1].split(":")
+            lift = json.loads((run.ROOT / "lift/lift-profile.json").read_text())
+            # Yield at the scheduler entry, fast-forward only at its inner queue poll.
+            self.assertIn("0x801B6E7C", lift["options"]["yield_points"])
+            self.assertEqual((int(pc, 16), int(sda)), (0x801B6FC8, -21320))
+            with patch.dict(os.environ, {"HM_IDLE":"0x801B6FC8:-21320"}):
+                override, _ = run.command("game.iso")
+                self.assertEqual(override.count("--idle"), 1)
             images = [argv[i+1] for i, flag in enumerate(argv) if flag == "--rel-image"]
             self.assertEqual([v.split(":")[-1] for v in images], ["rel2_", "rel2b_", "rel3b_"])
             self.assertEqual(Path(argv[argv.index("--save-dir")+1]), self.work/"saves")

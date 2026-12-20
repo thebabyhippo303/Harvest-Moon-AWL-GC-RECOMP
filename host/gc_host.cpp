@@ -1698,17 +1698,21 @@ void host_gx_lift(int mode) {
         std::memcpy(l.head, m.gp_acc.empty() ? m.gp_buf : m.gp_acc.data(), 4);
     }
     if (u64(m.gp_acc.size()) + n >= open) {
-        const u32 used = open - u32(m.gp_acc.size());
-        std::vector<u8> draw;
-        draw.reserve(open);
-        draw.insert(draw.end(), m.gp_acc.begin(), m.gp_acc.end());
-        draw.insert(draw.end(), m.gp_buf, m.gp_buf + used);
         if (open < 3) m.loud_stop("open GX draw smaller than its header", open);
-        const u32 op = draw[0];
-        const u32 count = (u32(draw[1]) << 8) | u32(draw[2]);
-        m.eop.gx_draw(op, count, draw.data() + 3, open - 3u);
-        m.gp_acc.clear();
-        std::memmove(m.gp_buf, m.gp_buf + used, n - used);
+        if (m.gp_acc.size() > open) m.loud_stop("GX draw exceeds its declared size", open);
+        const u32 used = open - u32(m.gp_acc.size());
+        if (m.gp_acc.empty()) {
+            const u32 op = m.gp_buf[0];
+            const u32 count = (u32(m.gp_buf[1]) << 8) | u32(m.gp_buf[2]);
+            m.eop.gx_draw(op, count, m.gp_buf + 3, open - 3u);
+        } else {
+            m.gp_acc.insert(m.gp_acc.end(), m.gp_buf, m.gp_buf + used);
+            const u32 op = m.gp_acc[0];
+            const u32 count = (u32(m.gp_acc[1]) << 8) | u32(m.gp_acc[2]);
+            m.eop.gx_draw(op, count, m.gp_acc.data() + 3, open - 3u);
+            m.gp_acc.clear();
+        }
+        if (n > used) std::memmove(m.gp_buf, m.gp_buf + used, n - used);
         *m.gp_n = n - used;
         *m.gx_draw_open = 0;
         ++m.lift_draws;
@@ -3889,10 +3893,13 @@ void apply_placement(Placement&) {}
 // ------------------------------------------------------------ cores
 #if defined(__ANDROID__)
 void* android_load_core(const std::string& path) {
+    static std::vector<std::pair<std::string, void*>> loaded;
+    for (const auto& kv : loaded)
+        if (kv.first == path) return kv.second;
     const int in = open(path.c_str(), O_RDONLY | O_CLOEXEC);
     if (in < 0) return nullptr;
     struct stat st{};
-    fstat(in, &st);
+    if (fstat(in, &st) != 0 || st.st_size <= 0) { close(in); return nullptr; }
     const int mem = memfd_create("hm-core", MFD_CLOEXEC);
     off_t off = 0;
     bool ok = mem >= 0 && ftruncate(mem, st.st_size) == 0;
@@ -3907,6 +3914,7 @@ void* android_load_core(const std::string& path) {
     ext.library_fd = mem;
     void* lib = android_dlopen_ext(path.c_str(), RTLD_NOW | RTLD_LOCAL, &ext);
     close(mem);   // (the mapping keeps the memory)
+    if (lib) loaded.emplace_back(path, lib);
     return lib;
 }
 #endif
@@ -4282,41 +4290,137 @@ int main(int argc, char** argv) {
         }
     }
 
+    // Check controls and the wall clock on the same cadence. Guest events and
+    // interrupts still run every slice. State requests wake us immediately.
+    u64 next_host_poll_now = 0;
+    u64 slices_since_poll = 0;
+    constexpr u64 kHostPollCycles = kVIFieldCycles / 16; // ~1.03 ms guest time (~16x per VI field)
+    auto pace_wall = wall_start;
+    u64 pace_now = 0;
+    auto last_t = wall_start;
+    u64 last_now = 0, last_fields = 0, last_flips = 0, last_skip = 0;
+    double last_slept = 0, last_gpu_wait = 0;
+
+    // Only the verified SelectThread queue poll can stay idle across events.
+    // Each event still fires. An interrupt or a runnable thread resumes dispatch.
+    bool idle_latched = false;
+    const auto advance_idle = [&]() {
+        if (!m.idle_pc || m.cpu.pc != m.idle_pc || !(m.cpu.msr & kMsrEE) ||
+            (m.pi_cause & m.pi_mask) || m.dec_pending) return false;
+        const uint8_t* q = m.ram_ptr(m.cpu.gpr[13] + u32(m.idle_sda), 4);
+        if (!q || rd32be(q)) return false;
+        const u64 next = m.next_event_at();
+        if (next == UINT64_MAX || next <= m.now) return false;
+        m.idle_skipped += next - m.now;
+        m.now = next;
+        m.cpu.timebase = m.tb_base + m.now / kTbRatio;
+        return true;
+    };
+
     while (!m.quit) {
-        if (m.eop.closed()) {
-            m.quit = true;
-            m.stop_reason = "renderer window closed";
-            break;
-        }
-        if (opt.max_seconds) {
-            const auto wall = std::chrono::duration_cast<std::chrono::seconds>(std::chrono::steady_clock::now() - wall_start).count();
-            if (u64(wall) >= opt.max_seconds) {
+        const bool do_poll = (m.now >= next_host_poll_now) || (++slices_since_poll >= 64) ||
+                             g_pace_reset || g_state_save.load(std::memory_order_relaxed) ||
+                             g_state_load.load(std::memory_order_relaxed);
+        if (do_poll) {
+            slices_since_poll = 0;
+            if (m.eop.closed()) {
                 m.quit = true;
-                m.stop_reason = "wall-clock limit";
+                m.stop_reason = "renderer window closed";
                 break;
             }
-        }
-        // Save states, between two dispatches: F5 / F7 in the window, Save / Load in the F1 menu.
-        if (SagasControlsHead* ctl = m.eop.controls()) {
-            if (ctl->save_request) {
-                ctl->save_request = 0;
-                g_state_save = true;
+            if (SagasControlsHead* ctl = m.eop.controls()) {
+                if (ctl->save_request) {
+                    ctl->save_request = 0;
+                    g_state_save.store(true, std::memory_order_relaxed);
+                }
+                if (ctl->load_request) {
+                    ctl->load_request = 0;
+                    g_state_load_path.assign(ctl->load_path, strnlen(ctl->load_path, sizeof ctl->load_path));
+                    g_state_load.store(true, std::memory_order_relaxed);
+                }
             }
-            if (ctl->load_request) {
-                ctl->load_request = 0;
-                g_state_load_path.assign(ctl->load_path, strnlen(ctl->load_path, sizeof ctl->load_path));
-                g_state_load = true;
+            if (g_state_save.load(std::memory_order_relaxed) && g_state_save.exchange(false)) save_state(m);
+            if (g_state_load.load(std::memory_order_relaxed) && g_state_load.exchange(false)) {
+                load_state(m, g_state_load_path);
+                g_state_load_path.clear();
+                last_pc = 0;
+                same_pc_slices = 0;
+                idle_latched = false;
             }
-        }
-        if (g_state_save.exchange(false)) save_state(m);
-        if (g_state_load.exchange(false)) {
-            load_state(m, g_state_load_path);
-            g_state_load_path.clear();
-            last_pc = 0;
-            same_pc_slices = 0;
+            next_host_poll_now = m.now + kHostPollCycles;
+            auto t = std::chrono::steady_clock::now();
+            if (opt.max_seconds) {
+                const auto elapsed = std::chrono::duration_cast<std::chrono::seconds>(t - wall_start).count();
+                if (u64(elapsed) >= opt.max_seconds) {
+                    m.quit = true;
+                    m.stop_reason = "wall-clock limit";
+                    break;
+                }
+            }
+            if (!opt.uncapped) {
+                // Pace wall time to guest time; only --uncapped runs go flat out
+                // (--frames and --seconds are stop conditions, not speed settings).
+                // Paced against a moving origin: when the guest falls more than
+                // 100 ms behind (startup, shader builds), the debt is dropped
+                // instead of being run off at full speed.
+                if (g_pace_reset) { // a loaded state moved guest time
+                    pace_wall = t;
+                    pace_now = m.now;
+                }
+                auto wall = t - pace_wall;
+                auto guest = std::chrono::milliseconds(u64((m.now - pace_now) * 1000 / kCpuHz));
+                if (wall > guest + std::chrono::milliseconds(100)) {
+                    pace_wall = t;
+                    pace_now = m.now;
+                    wall = guest = {};
+                }
+                if (guest > wall + std::chrono::milliseconds(2)) {
+                    const auto nap = guest - wall;
+                    std::this_thread::sleep_for(nap);
+                    m.slept += std::chrono::duration<double>(nap).count();
+                    t = std::chrono::steady_clock::now();
+                }
+            }
+            if (g_pace_reset) { // a loaded state moved guest time and the counters
+                last_t = t;
+                last_slept = m.slept;
+                last_gpu_wait = m.gpu_wait_s;
+                last_now = m.now; last_fields = m.fields; last_flips = m.xfb_flips; last_skip = m.idle_skipped;
+                g_pace_reset = false;
+            }
+            const double dt = std::chrono::duration<double>(t - last_t).count();
+            if (dt >= 1.0) {
+                apply_placement(placement); // renderer workers that appeared since
+                const double emu = double(m.now - last_now) / double(kCpuHz);
+                SagasHostStats st{};
+                st.emu_seconds = double(m.now) / double(kCpuHz);
+                st.speed = emu / dt;
+                st.gpu_wait = std::clamp((m.gpu_wait_s - last_gpu_wait) / dt, 0.0, 1.0);
+                st.cpu_busy = std::clamp(1.0 - (m.slept - last_slept) / dt - st.gpu_wait, 0.0, 1.0);
+                st.idle_skip = m.now > last_now ? double(m.idle_skipped - last_skip) / double(m.now - last_now) : 0.0;
+                st.field = m.fields;
+                m.eop.metrics(double(m.xfb_flips - last_flips) / dt, double(m.fields - last_fields) / dt, st.speed);
+                m.eop.host_stats(st);
+                // Headroom: the speed the CPU thread could sustain unpaced.
+                if (st.cpu_busy > 0.01) m.eop.max_speed(st.speed / st.cpu_busy);
+                if (BENV("HM_TRACE_PERF"))
+                    std::fprintf(stderr, "[perf] field=%llu rel=%u fps=%.1f vps=%.1f speed=%.3f cpu=%.2f gpuwait=%.2f idle=%.2f\n",
+                                 (unsigned long long)m.fields, m.scene_rel,
+                                 double(m.xfb_flips - last_flips) / dt, double(m.fields - last_fields) / dt, st.speed,
+                                 st.cpu_busy, st.gpu_wait, st.idle_skip);
+                last_t = t; last_now = m.now; last_fields = m.fields; last_flips = m.xfb_flips;
+                last_skip = m.idle_skipped; last_slept = m.slept; last_gpu_wait = m.gpu_wait_s;
+            }
         }
         fire_events(m);
         if (m.quit) break;
+        if (idle_latched) {
+            // Even a quiet VI half-line can coincide with PE or CP completion.
+            pe_poll(m);
+            cp_update_irq(m);
+            if (advance_idle()) continue;
+            idle_latched = false;
+        }
 
         // External / decrementer interrupts are taken only at dispatch
         // boundaries, when the guest has them enabled.
@@ -4388,17 +4492,10 @@ int main(int argc, char** argv) {
                          double(m.now) / double(kCpuHz), m.cpu.pc, m.cpu.lr, m.cpu.gpr[3], m.cpu.gpr[4], m.cpu.gpr[5],
                          m.cpu.gpr[31]);
 
-        // The SDK idle loop with interrupts on, nothing pending and an empty run
-        // queue would only spin until the next event: go there now.
-        if (m.idle_pc && m.cpu.pc == m.idle_pc && (m.cpu.msr & kMsrEE) && !(m.pi_cause & m.pi_mask) &&
-            !m.dec_pending) {
-            const uint8_t* q = m.ram_ptr(m.cpu.gpr[13] + u32(m.idle_sda), 4);
-            const u64 nxt = m.next_event_at();
-            if (q && !rd32be(q) && nxt != UINT64_MAX && nxt > m.now) {
-                m.idle_skipped += nxt - m.now;
-                m.now = nxt;
-                m.cpu.timebase = m.tb_base + m.now / kTbRatio;
-            }
+        idle_latched = advance_idle();
+        if (idle_latched) {
+            same_pc_slices = 0;
+            continue;
         }
         if (m.cpu.pc == last_pc && (m.cpu.msr & kMsrEE)) {
             if (++same_pc_slices > 200) {
@@ -4418,65 +4515,6 @@ int main(int argc, char** argv) {
         } else {
             same_pc_slices = 0;
             last_pc = m.cpu.pc;
-        }
-
-        if (!opt.uncapped) {
-            // Pace wall time to guest time; only --uncapped runs go flat out
-            // (--frames and --seconds are stop conditions, not speed settings).
-            // Paced against a moving origin: when the guest falls more than
-            // 100 ms behind (startup, shader builds), the debt is dropped
-            // instead of being run off at full speed.
-            static auto pace_wall = wall_start;
-            static u64 pace_now = 0;
-            if (g_pace_reset) { // a loaded state moved guest time
-                pace_wall = std::chrono::steady_clock::now();
-                pace_now = m.now;
-            }
-            auto wall = std::chrono::steady_clock::now() - pace_wall;
-            auto guest = std::chrono::milliseconds(u64((m.now - pace_now) * 1000 / kCpuHz));
-            if (wall > guest + std::chrono::milliseconds(100)) {
-                pace_wall = std::chrono::steady_clock::now();
-                pace_now = m.now;
-                wall = guest = {};
-            }
-            if (guest > wall + std::chrono::milliseconds(2)) {
-                std::this_thread::sleep_for(guest - wall);
-                m.slept += std::chrono::duration<double>(guest - wall).count();
-            }
-        }
-        {
-            // Once per wall second: the performance overlay's numbers.
-            static auto last_t = wall_start;
-            static u64 last_now = 0, last_fields = 0, last_flips = 0, last_skip = 0;
-            static double last_slept = 0, last_gpu_wait = 0;
-            if (g_pace_reset) { // a loaded state moved guest time and the counters
-                last_now = m.now; last_fields = m.fields; last_flips = m.xfb_flips; last_skip = m.idle_skipped;
-                g_pace_reset = false;
-            }
-            const auto t = std::chrono::steady_clock::now();
-            const double dt = std::chrono::duration<double>(t - last_t).count();
-            if (dt >= 1.0) {
-                apply_placement(placement); // renderer workers that appeared since
-                const double emu = double(m.now - last_now) / double(kCpuHz);
-                SagasHostStats st{};
-                st.emu_seconds = double(m.now) / double(kCpuHz);
-                st.speed = emu / dt;
-                st.gpu_wait = std::clamp((m.gpu_wait_s - last_gpu_wait) / dt, 0.0, 1.0);
-                st.cpu_busy = std::clamp(1.0 - (m.slept - last_slept) / dt - st.gpu_wait, 0.0, 1.0);
-                st.idle_skip = m.now > last_now ? double(m.idle_skipped - last_skip) / double(m.now - last_now) : 0.0;
-                st.field = m.fields;
-                m.eop.metrics(double(m.xfb_flips - last_flips) / dt, double(m.fields - last_fields) / dt, st.speed);
-                m.eop.host_stats(st);
-                // Headroom: the speed the CPU thread could sustain unpaced.
-                if (st.cpu_busy > 0.01) m.eop.max_speed(st.speed / st.cpu_busy);
-                if (BENV("HM_TRACE_PERF"))
-                    std::fprintf(stderr, "[perf] field=%llu rel=%u fps=%.1f vps=%.1f speed=%.3f cpu=%.2f gpuwait=%.2f idle=%.2f\n",
-                                 (unsigned long long)m.fields, m.scene_rel,
-                                 double(m.xfb_flips - last_flips) / dt, double(m.fields - last_fields) / dt, st.speed,
-                                 st.cpu_busy, st.gpu_wait, st.idle_skip);
-                last_t = t; last_now = m.now; last_fields = m.fields; last_flips = m.xfb_flips;
-                last_skip = m.idle_skipped; last_slept = m.slept; last_gpu_wait = m.gpu_wait_s;
-            }
         }
     }
 
