@@ -6,7 +6,7 @@
 
 [![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Linux%20x86--64%20%7C%20Windows%2011%20x64%20%7C%20Android%20arm64-2f81f7.svg)](#quick-start)
-[![Host: Kami-No-Shinden](https://img.shields.io/badge/host-Kami--No--Shinden%208694df3-8957e5.svg)](https://github.com/thebabyhippo303/Kami-No-Shinden)
+[![Host: Kami-No-Shinden](https://img.shields.io/badge/host-Kami--No--Shinden%20dc3b262-8957e5.svg)](https://github.com/thebabyhippo303/Kami-No-Shinden)
 [![Lifter: Nimbus Lifter](https://img.shields.io/badge/lifter-Nimbus%20Lifter%20Kit%2007-d29922.svg)](https://github.com/thebabyhippo303/Nimbus-Lifter)
 [![Renderer: Eye of Providence](https://img.shields.io/badge/renderer-Eye%20of%20Providence%200.1.7-0e8a16.svg)](https://github.com/thebabyhippo303/eye-of-providence)
 [![Single-Player](https://img.shields.io/badge/mode-single--player-lightgrey.svg)](#status)
@@ -81,7 +81,7 @@ sudo apt-get install build-essential git cmake ninja-build clang-20 python3 pyth
 
 ```sh
 # 1. Once: download Eye of Providence 0.1.7 (checksum pinned), fetch Kami-No-Shinden
-#    (8694df3), build kami-gc, unpack/check your disc, lift and compile the game (../work).
+#    (dc3b262), build kami-gc, unpack/check your disc, lift and compile the game (../work).
 scripts/setup.sh "/path/to/your/Harvest Moon disc or archive"
 
 # 2. Play via the graphical launcher...
@@ -118,7 +118,7 @@ Install `../work/android/hm-awl.apk`, copy your uncompressed disc image and `../
 
 - **SETUP:** four rows (`Disc`, `Renderer`, `Host`, `Game`). **Choose disc…** accepts ISO, NKit ISO, GCM, or archives (unpacked once into `../work/disc/`); cover art is read from your disc's banner.
 - **Controller menu:** selects a single controller button to open the Eye of Providence menu (`Back + Start` always opens it too).
-- **Quick states & saves:** `F5` saves state, `F7` reloads newest state (v2 states on `Kami 8694df3` preserve preloaded TMEM across cold restarts on both Linux and Windows; tied to the exact core build). Keep long-term farm progress in the **in-game diary** (`../work/saves/GYWEE9-A.raw`).
+- **Quick states & saves:** `F5` saves state, `F7` reloads newest state (v2 states on `Kami 8694df3`+ preserve preloaded TMEM across cold restarts on both Linux and Windows; tied to the exact core build). Keep long-term farm progress in the **in-game diary** (`../work/saves/GYWEE9-A.raw`).
 - **Diagnostics:** `launcher.py --check` prints readiness without opening a window.
 
 ## Controls
@@ -221,7 +221,7 @@ scripts/gate.sh                               # EoP required, no emulator path, 
 
 | Path | Purpose |
 | :--- | :--- |
-| `scripts/kami.py` | Fetches & verifies pinned `Kami-No-Shinden` (`8694df3`, supports `KAMI_HOST_DIR` & `--stage`) |
+| `scripts/kami.py` | Fetches & verifies pinned `Kami-No-Shinden` (`dc3b262`, supports `KAMI_HOST_DIR` & `--stage`) |
 | `lift/` | Lift profiles (`main.dol` + three REL placements) and Direct GX descriptors |
 | `launcher/launcher.py` | Graphical launcher (`--check` prints readiness without a window) |
 | `scripts/{setup,run,launcher,desktop}.*` | Setup, command-line play, launcher, desktop entry |
@@ -245,7 +245,7 @@ scripts/gate.sh                               # EoP required, no emulator path, 
 - **T+4h12m–5h10m** — Save/load working and verified in Dolphin.
 - **T+6h02m–6h50m** — Barn, valley, sleeping/bedtime save, FST/arena/boot-block alignment, TV news.
 - **T+7h27m–11h04m** — Dusk field artifact bisected to `ffd4dc9` (reverted); EoP `0.1.4` released and launcher-verified.
-- **2026-12-20** — Multi-REL Windows x64 + Android arm64 builders landed; desktop and Android migrated to shared **`Kami-No-Shinden` `8694df3`** (`c60a0a4`).
+- **2026-12-20** — Multi-REL Windows x64 + Android arm64 builders landed; desktop and Android migrated to shared **`Kami-No-Shinden` `dc3b262`** (`c60a0a4`).
 
 ## Changes Made to Eye of Providence
 
