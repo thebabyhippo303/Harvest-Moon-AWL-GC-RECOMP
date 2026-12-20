@@ -21,7 +21,7 @@
 
 ---
 
-The Linux port is playable from boot through the opening and the first days on the farm. Windows x64 and Android arm64 builds are in testing (all three now target the shared [**Kami-No-Shinden**](https://github.com/thebabyhippo303/Kami-No-Shinden) `3a2ebd5` host). Bring your own USA revision 0 disc (`GYWEE9`). See [`docs/STATUS.md`](docs/STATUS.md) for the exact per-platform test record.
+The Linux port is playable from boot through the opening and the first days on the farm; Windows 11 x64 (`c60a0a4` / `Kami 3a2ebd5`) loads diaries, plays outside, and saves/reloads `F5`/`F7` states (`0` FIFO bytes). Android arm64 builds are in testing (all three target the shared [**Kami-No-Shinden**](https://github.com/thebabyhippo303/Kami-No-Shinden) `3a2ebd5` host). Bring your own USA revision 0 disc (`GYWEE9`). See [`docs/STATUS.md`](docs/STATUS.md) for the exact per-platform test record.
 
 A native static-recompilation port built with the TNRP method: the game's PowerPC code is lifted ahead of time to C (**Nimbus Lifter Kit 07**) and compiled to a native module; **Kami-No-Shinden** (`kami-gc` / `kami-gc.exe`) supplies guest RAM, Flipper device registers, timing/interrupts, pads, memory card, disc, and AX audio DSP work. Graphics go only through **Eye of Providence (EoP)**, the TNRP Vulkan renderer, opened as a Direct GX window session. There is no emulator and no interpreter anywhere in this tree, and no fallback path: an unlifted guest address, an unknown device register, or an unrecognised DSP command is a loud stop that names itself.
 
@@ -29,14 +29,24 @@ A native static-recompilation port built with the TNRP method: the game's PowerP
 
 ## Screenshots
 
-### Windows 11 x64 (`307f533` / Eye of Providence `0.1.7`, pre-Kami build)
+### Windows 11 x64 — Shared `Kami-No-Shinden` (`c60a0a4` / `Kami 3a2ebd5` / EoP `0.1.7`)
+
+<p align="center">
+  <img src="docs/screenshots/windows-kami-farm.png" alt="Harvest Moon: A Wonderful Life running on Windows 11 x64 via kami-gc.exe outside the cabin at PM 01:52" width="560"><br>
+  <em>Packaged <code>PLAY</code> run on Windows 11 x64 (<code>c60a0a4</code> / <code>Kami-No-Shinden 3a2ebd5</code> / EoP <code>0.1.7</code>): loaded the <code>13:18</code> diary, walked outside to the cabin &amp; puppy (<code>PM 01:52</code>), saved/reloaded state at field <code>5200</code> (<code>F5</code>/<code>F7</code>), and quit cleanly from the menu (<code>2,927,235</code> typed Direct GX draws, <code>0</code> FIFO bytes).</em>
+</p>
+
+<details>
+<summary>Earlier Windows 11 x64 captures (<code>307f533</code> / EoP <code>0.1.7</code>, pre-Kami build)</summary>
+
+<br>
 
 | Windows Launcher (Tk) | Diary List (`13:18` & `12:47`) | Farmhouse Loaded (`PM 01:23`) |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/windows-launcher.png" alt="Harvest Moon Windows 11 launcher with all 4 checks green" width="275"> | <img src="docs/screenshots/windows-diary.jpg" alt="Select a Diary to load on Windows 11" width="275"> | <img src="docs/screenshots/windows-farmhouse.jpg" alt="Loaded Diary 1 inside the farmhouse on Windows 11" width="275"> |
+| <img src="docs/screenshots/windows-launcher.png" alt="Harvest Moon Windows 11 launcher with all 4 checks green" width="265"> | <img src="docs/screenshots/windows-diary.jpg" alt="Select a Diary to load on Windows 11" width="265"> | <img src="docs/screenshots/windows-farmhouse.jpg" alt="Loaded Diary 1 inside the farmhouse on Windows 11" width="265"> |
 | All 4 setup rows ready (`GYWEE9.dll`) | Copy of Linux card: Diary 1 at `13:18`, Diary 2 at `12:47` | Moved inside the farmhouse after cold restart |
 
-> *Captured on the `307f533` / Eye of Providence `0.1.7` Windows 11 build **prior to** switching the desktop host to shared `Kami-No-Shinden` (`c60a0a4`). The current Linux and Windows desktop binary is `kami-gc` / `kami-gc.exe`.*
+</details>
 
 ### Linux x86-64 — Farm & Valley Gallery
 
