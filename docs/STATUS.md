@@ -32,7 +32,7 @@
   those two may take turns at one address, as Beyblade's menu and battle
   modules do.
 
-## First boot (laptop, in an Agent OS desktop, live)
+## First boot (Linux, live)
 
 - Core `GYWEE9.so` (Nimbus Lifter `c88fc71`, `-O2`): 12,191 functions, 230
   compile units, 11 minutes on the gaming desktop.
@@ -47,7 +47,7 @@
   `0x803CB740` (the first 32-byte boundary after `wlp1`'s BSS); the host names
   the real one if it differs.
 
-## Title screen (laptop, Agent OS desktop, live)
+## Title screen (Linux, live)
 
 - Core with `wlp1` as an image (`rel2_`, 1,355 functions; `wlp2` imported at the
   provisional `0x803CB740`): the game runs 150 guest seconds (8,905 fields)
@@ -71,7 +71,7 @@
   palettes, deferral and GPU decode were ruled out. Open: where the font comes
   from and why the game draws text from memory it has reused.
 
-## In-game (laptop, Agent OS desktop, live)
+## In-game (Linux, live)
 
 - Start, the menu's second choice, then A through the dialogs: the opening
   scene on a beach (`docs/screenshots/opening-beach.png`), then **the farm**:
@@ -111,7 +111,7 @@
   menu's first choice, Pointy Ears, "Nimbus") runs from boot to that link.
 
 
-## Past wlp2 (laptop, Agent OS desktop, live)
+## Past wlp2 (Linux, live)
 
 - Core `09506c10…` with `wlp2` at the scene slot (`rel3b_`, 889 functions):
   route 2 replays through the `wlp2` link to 26,000 fields (uncapped) with
@@ -156,13 +156,12 @@
   Game. Replays for checks run with the cache warm.
 - Saving works: the diary writes the memory card (`saves/GYWEE9-A.raw`) and
   Continue loads it back (route 3: boot, Continue, load, walk to the fade).
-- The same memory-card image loads in the reference (Dolphin, mirror
-  `tools/gc-reference/dolphin_frames.sh`): the card format matches.
+- The same memory-card image also loaded in Dolphin.
 
 ## The intro against the reference
 
 - The whole intro, scene by scene, against the reference (Dolphin headless,
-  mirror `tools/gc-reference/dolphin_frames.sh`, New Game by A presses with
+  New Game by A presses with
   the day-1 card) and against route 2 replayed here: the same scenes in the
   same order (beach, arrival, barn, tool shelf, food storage, chicken coop,
   the puppy and its naming, the house), the same lighting and colours, and
@@ -259,8 +258,7 @@
   `main` as `2ed54ae` until its rule is right. EoP's 69 tests pass; its
   bundled trial scene renders pixel-identical to 0.1.3.
   `scripts/build_eop.sh` pins 0.1.4.
-- Proven 19:06-19:10 on the laptop, in the SUNSHINE Agent OS desktop by
-  computer use: `launcher --check` all four rows ready, "Eye of Providence
+- On Linux at 19:06–19:10, `launcher --check` showed all four rows ready, "Eye of Providence
   0.1.4 (release)". PLAY started `hm-gc` as the launcher's child with
   `--eop .../eye-of-providence-0.1.4-linux-x86_64/lib/libsagas_live_graphics.so`.
 - Seen on screen: the boot logos wait for a Start press; the opening
