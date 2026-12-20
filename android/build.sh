@@ -55,12 +55,16 @@ cp "$ROOT/android/app/icon.xml" "$RES/drawable/icon.xml"
 python3 -IB - "$ROOT/lift/rel-images.txt" "$RES/values/modules.xml" <<'XML'
 from pathlib import Path
 from xml.etree import ElementTree as ET
-import re, sys
+import os, re, sys
 root = ET.Element("resources")
 idle = Path(sys.argv[1]).with_name("idle.txt").read_text().strip()
 if not re.fullmatch(r"0x[0-9a-fA-F]{8}:-?[0-9]+", idle):
     raise SystemExit("Invalid scheduler idle address")
 ET.SubElement(root, "string", name="idle_spec").text = idle
+poll = Path(sys.argv[1]).with_name("retrace-wait.txt").read_text().strip()
+if not re.fullmatch(r"0x[0-9a-fA-F]{8}", poll):
+    raise SystemExit("Invalid retrace poll address")
+ET.SubElement(root, "string", name="retrace_pc").text = poll if os.getenv("HM_RETRACE_WAIT") == "1" else ""
 array = ET.SubElement(root, "string-array", name="rel_images")
 for spec in Path(sys.argv[1]).read_text().split():
     if not re.fullmatch(r"[0-9]+:0x[0-9a-fA-F]+:0x[0-9a-fA-F]+:[A-Za-z0-9_]+", spec):

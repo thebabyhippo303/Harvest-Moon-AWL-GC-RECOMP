@@ -21,7 +21,7 @@ class LauncherTest(unittest.TestCase):
         self.work.mkdir()
         for ctx in (patch.multiple(ui, WORK=self.work, SETTINGS=self.work / "prefs.json",
                                    EOP_USER=self.work / "eop/user"),
-                    patch.dict(os.environ, {"HM_WORK": str(self.work), "HM_CORE": "", "EOP_LIB": "", "HM_IDLE": ""})):
+                    patch.dict(os.environ, {"HM_WORK": str(self.work), "HM_CORE": "", "EOP_LIB": "", "HM_IDLE": "", "HM_RETRACE_WAIT": ""})):
             ctx.start()
             self.addCleanup(ctx.stop)
 
@@ -63,6 +63,12 @@ class LauncherTest(unittest.TestCase):
             with patch.dict(os.environ, {"HM_IDLE":"0x801B6FC8:-21320"}):
                 override, _ = run.command("game.iso")
                 self.assertEqual(override.count("--idle"), 1)
+            self.assertNotIn("--retrace-wait", argv)
+            with patch.dict(os.environ, {"HM_RETRACE_WAIT": "1"}):
+                waiting, _ = run.command("game.iso")
+                self.assertEqual(waiting[waiting.index("--retrace-wait") + 1], "0x8000AD14")
+                explicit, _ = run.command("game.iso", ["--retrace-wait", "0x80001000"])
+                self.assertEqual(explicit.count("--retrace-wait"), 1)
             images = [argv[i+1] for i, flag in enumerate(argv) if flag == "--rel-image"]
             self.assertEqual([v.split(":")[-1] for v in images], ["rel2_", "rel2b_", "rel3b_"])
             self.assertEqual(Path(argv[argv.index("--save-dir")+1]), self.work/"saves")

@@ -66,6 +66,10 @@ REL_IMAGES=()
 while IFS= read -r spec; do
   [ -z "$spec" ] || REL_IMAGES+=(--rel-image "$spec")
 done < "$ROOT/lift/rel-images.txt"
-exec "$HOST" --core "$CORE" --idle "$IDLE" "${REL_IMAGES[@]}" \
+WAIT=()
+if [ "${HM_RETRACE_WAIT:-0}" = 1 ]; then
+  WAIT=(--retrace-wait "$(<"$ROOT/lift/retrace-wait.txt")")
+fi
+exec "$HOST" --core "$CORE" --idle "$IDLE" "${WAIT[@]}" "${REL_IMAGES[@]}" \
   --disc "$DISC" --eop "$EOP_LIB" \
   --eop-dir "$WORK/eop" --save-dir "$WORK/saves" "$@"

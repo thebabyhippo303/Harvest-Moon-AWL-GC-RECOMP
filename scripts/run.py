@@ -101,6 +101,8 @@ def command(disc_arg=None, extra=()):
         argv += ["--rel-image", spec]
     idle = os.environ.get("HM_IDLE") or (ROOT / "lift" / "idle.txt").read_text().strip()
     argv += ["--idle", idle]
+    if os.environ.get("HM_RETRACE_WAIT") == "1" and "--retrace-wait" not in extra:
+        argv += ["--retrace-wait", (ROOT / "lift/retrace-wait.txt").read_text().strip()]
     argv += ["--disc", disc, "--eop", str(eop), "--eop-dir", str(work / "eop"), "--save-dir", str(saves), *extra]
     return argv, None
 

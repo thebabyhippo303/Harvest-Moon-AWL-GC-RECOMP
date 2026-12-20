@@ -6,7 +6,7 @@
 
 [![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Linux%20x86--64%20%7C%20Windows%2011%20x64%20%7C%20Android%20arm64-2f81f7.svg)](#quick-start)
-[![Host: Kami-No-Shinden](https://img.shields.io/badge/host-Kami--No--Shinden%203a2ebd5-8957e5.svg)](https://github.com/thebabyhippo303/Kami-No-Shinden)
+[![Host: Kami-No-Shinden](https://img.shields.io/badge/host-Kami--No--Shinden%206731f6b-8957e5.svg)](https://github.com/thebabyhippo303/Kami-No-Shinden)
 [![Lifter: Nimbus Lifter](https://img.shields.io/badge/lifter-Nimbus%20Lifter%20Kit%2007-d29922.svg)](https://github.com/thebabyhippo303/Nimbus-Lifter)
 [![Renderer: Eye of Providence](https://img.shields.io/badge/renderer-Eye%20of%20Providence%200.1.7-0e8a16.svg)](https://github.com/thebabyhippo303/eye-of-providence)
 [![Single-Player](https://img.shields.io/badge/mode-single--player-lightgrey.svg)](#status)
@@ -81,7 +81,7 @@ sudo apt-get install build-essential git cmake ninja-build clang-20 python3 pyth
 
 ```sh
 # 1. Once: download Eye of Providence 0.1.7 (checksum pinned), fetch Kami-No-Shinden
-#    (3a2ebd5), build kami-gc, unpack/check your disc, lift and compile the game (../work).
+#    (6731f6b), build kami-gc, unpack/check your disc, lift and compile the game (../work).
 scripts/setup.sh "/path/to/your/Harvest Moon disc or archive"
 
 # 2. Play via the graphical launcher...
@@ -147,6 +147,7 @@ Eye of Providence keyboard defaults (rebindable in `F1 → Controls`; controller
 **Open or not yet verified:**
 - With EoP `0.1.4`, the see-through fade shows a coarse 40-pixel checker (`ffd4dc9` fixed it but put colour garbage over the village fenced field from ~7 PM, so it remains reverted).
 - Village field at dusk has not been rechecked on `0.1.4` / `0.1.7`.
+- On Windows 11 with Eye of Providence `0.1.7`, loading a farm state with F7 during the publisher logo can scramble the clock digits. This occurred with the optional retrace wait both on and off. Loading a diary from Continue or restoring a state in the same farm session showed the correct clock.
 - `wlp0.rel` (minigames) is not lifted yet.
 - Occasional `StateConvert.cpp(827): Failed to set texture in GEOSetTexture()` message (not checked against reference).
 - Minor boot-block word differences (OS thread context pointers, time words) and font archive mounted `0x80` bytes lower than reference.
@@ -156,6 +157,12 @@ Eye of Providence keyboard defaults (rebindable in `F1 → Controls`; controller
 See [`docs/STATUS.md`](docs/STATUS.md) for the exact record, addresses, and probes.
 
 ## Performance & Idle Skip
+
+**Optional retrace wait.** Set `HM_RETRACE_WAIT=1` before starting a
+desktop launcher or building the Android APK to enable the counter wait
+at `0x8000AD14`. Kami verifies the instructions in the loaded game, then
+checks the live counter and period at each event. This option is off by
+default. It is independent of the scheduler idle loop.
 
 The lift marks the entry to `SelectThread` at `0x801B6E7C`. Linux, Windows, and Android pass `0x801B6FC8:-21320` from `lift/idle.txt` to `kami-gc` — the inner run-queue check. After verifying the three instructions in memory, the host skips idle spins while the queue is empty and interrupts are enabled, rechecking queue and interrupts after every event. Loading a state clears the idle latch.
 
@@ -194,7 +201,7 @@ scripts/gate.sh                               # EoP required, no emulator path, 
 
 | Path | Purpose |
 | :--- | :--- |
-| `scripts/kami.py` | Fetches & verifies pinned `Kami-No-Shinden` (`3a2ebd5`, supports `KAMI_HOST_DIR` & `--stage`) |
+| `scripts/kami.py` | Fetches & verifies pinned `Kami-No-Shinden` (`6731f6b`, supports `KAMI_HOST_DIR` & `--stage`) |
 | `lift/` | Lift profiles (`main.dol` + three REL placements) and Direct GX descriptors |
 | `launcher/launcher.py` | Graphical launcher (`--check` prints readiness without a window) |
 | `scripts/{setup,run,launcher,desktop}.*` | Setup, command-line play, launcher, desktop entry |

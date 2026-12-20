@@ -47,6 +47,11 @@ public class GameActivity extends SDLActivity {
         a.add("--eop-dir"); a.add(new File(work, "eop").getPath());
         a.add("--save-dir"); a.add(Paths.saves(this, game).getPath());
         a.add("--idle"); a.add(getString(R.string.idle_spec));
+        String poll = getString(R.string.retrace_pc);
+        if (!poll.isEmpty()) {
+            a.add("--retrace-wait");
+            a.add(poll);
+        }
         for (String placement : getResources().getStringArray(R.array.rel_images)) {
             a.add("--rel-image");
             a.add(placement);
