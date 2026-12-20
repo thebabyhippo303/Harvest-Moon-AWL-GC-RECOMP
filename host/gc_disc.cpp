@@ -84,13 +84,13 @@ bool Disc::parse_fst(std::string& error) {
     }
     const uint8_t* fst = b + fst_offset;
     const uint32_t count = be32(fst + 8); // root entry: its length field is the total entry count
-    if (count == 0 || 12ull + uint64_t(count) * 12ull > fst_size) {
+    if (count == 0 || uint64_t(count) * 12ull > fst_size) {
         error = "disc FST entry count does not fit the FST";
         return false;
     }
-    const uint64_t strings_off = 12ull + uint64_t(count) * 12ull;
+    // Entry zero is the root. Its count already includes that entry.
+    const uint64_t strings_off = uint64_t(count) * 12ull;
     const char* strings = reinterpret_cast<const char*>(fst + strings_off);
-    const uint64_t strings_end = fst_offset + fst_size;
     files_.clear();
     // Directory entries form a tree through their length fields; for the
     // diagnostic listing a flat walk with a name stack is enough.
@@ -100,16 +100,24 @@ bool Disc::parse_fst(std::string& error) {
     };
     std::vector<Frame> stack{{count, ""}};
     for (uint32_t i = 1; i < count; ++i) {
-        const uint8_t* e = fst + 12ull + uint64_t(i) * 12ull;
+        const uint8_t* e = fst + uint64_t(i) * 12ull;
         const uint32_t name_off = (uint32_t(e[1]) << 16) | (uint32_t(e[2]) << 8) | uint32_t(e[3]);
         const bool is_dir = (e[0] & 1) != 0;
         const uint32_t off_or_next = be32(e + 4);
         const uint32_t len_or_end = be32(e + 8);
         while (stack.size() > 1 && i >= stack.back().end)
             stack.pop_back();
-        std::string name;
-        if (strings_off + name_off < fst_size)
-            name = strings + name_off; // NUL-terminated inside the FST
+        if (strings_off + name_off >= fst_size) {
+            error = "disc entry name offset is outside the FST";
+            return false;
+        }
+        const char* first = strings + name_off;
+        const char* last = static_cast<const char*>(std::memchr(first, 0, fst_size - strings_off - name_off));
+        if (!last) {
+            error = "disc entry name is not terminated in the FST";
+            return false;
+        }
+        std::string name(first, last);
         FileEntry entry;
         entry.name = stack.back().prefix + name;
         entry.is_dir = is_dir;

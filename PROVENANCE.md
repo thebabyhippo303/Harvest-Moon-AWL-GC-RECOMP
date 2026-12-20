@@ -113,3 +113,12 @@ repository is GPL-3.0-only unless a file says otherwise.
 licensed GPL-3.0 (its `LICENSE` at `5759a7031c9cbeef36b8af0333ca1bca4ca06981`,
 copied to `third_party/hashi/LICENSE`); its source files still carry the MIT SPDX
 header they had, as the copies here do.
+
+## Portable host
+
+The Windows loader, platform wrappers, Android surface handoff, CPU placement,
+save-state machinery and typed graphics updates were adapted from the
+[public SBK v0.1.0 source](https://github.com/thebabyhippo303/SAGAS-BK-BK2-RECOMP-Rebuilt-on-the-new-Dev-Stack-to-feed-the-other-ports-made-with-it-/tree/eed8fe3d5da963e1b077d27f2405937f6dfa56e6)
+under GPL-3.0-only. This host retains the original Harvest Moon boot layout,
+scene bindings and memory card name. The disc listing test compares every
+file against the launcher reader using a local copy of the game.

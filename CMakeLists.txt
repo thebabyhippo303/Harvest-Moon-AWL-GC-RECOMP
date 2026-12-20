@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-only
 cmake_minimum_required(VERSION 3.25)
-project(SmsGcTnrp LANGUAGES C CXX)
+project(HarvestMoonAWL LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -23,10 +23,19 @@ add_executable(hm-gc
   host/gc_host.cpp
   host/gc_disc.cpp)
 target_include_directories(hm-gc PRIVATE host)
-target_link_libraries(hm-gc PRIVATE hashi_gc_dev hashi_gc_cheats dl pthread m)
+target_link_libraries(hm-gc PRIVATE hashi_gc_dev hashi_gc_cheats)
+if(WIN32)
+  target_link_options(hm-gc PRIVATE -static)
+else()
+  target_link_libraries(hm-gc PRIVATE dl pthread m)
+endif()
 target_compile_options(hm-gc PRIVATE -Wall -Wextra -Wno-unused-parameter -Wno-unused-function)
 
 enable_testing()
 add_executable(test_hashi_gc_dev third_party/hashi/components/gc-dev/tests/test_gc_dev.c)
 target_link_libraries(test_hashi_gc_dev PRIVATE hashi_gc_dev)
 add_test(NAME hashi_gc_dev COMMAND test_hashi_gc_dev)
+
+# Optional comparison against a local disc. No game data is needed for normal builds.
+add_executable(disc_listing EXCLUDE_FROM_ALL tests/disc_listing.cpp host/gc_disc.cpp)
+target_include_directories(disc_listing PRIVATE host)
