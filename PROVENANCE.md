@@ -6,6 +6,22 @@ this repository (see `.gitignore`); they live in the per-user work folder
 (`../work/` next to this checkout, or `$HM_WORK`). Everything in this
 repository is GPL-3.0-only unless a file says otherwise.
 
+## Shared GameCube host
+
+Linux, Windows and Android build the same
+[Kami-No-Shinden revision](https://github.com/thebabyhippo303/Kami-No-Shinden/tree/3a2ebd531e27daf981d5ef1a7b0c7675885658e2).
+`scripts/kami.py` checks the paths and contents of the source tree before
+use. The Windows archive includes the matching host source under
+`app/Kami-No-Shinden`. For local development, `KAMI_HOST_DIR` can select a
+checkout. Packaging checks that its contents match the pinned version.
+
+The launcher supplies the disc and core paths, the three REL placements
+and the verified idle poll. The common runtime implements instruction
+dispatch, device timing, GX submission, audio, pads and memory cards.
+The Linux and Windows program is `kami-gc`. Android builds the shared
+SDL entry point with the Harvest Moon surface callback. The earlier
+in-tree host is preserved in the project history.
+
 ## Game input (user-local, not committed)
 
 - Title: Harvest Moon: A Wonderful Life (USA), GameCube `GYWEE9`, disc 0,
@@ -24,8 +40,12 @@ repository is GPL-3.0-only unless a file says otherwise.
 - Nimbus Lifter (Kit 07), commit `70c9e2c9b58d974e8929e955878f051981de7795`
   (pinned by `scripts/make_core.sh`):
   https://github.com/thebabyhippo303/Nimbus-Lifter/tree/70c9e2c9b58d974e8929e955878f051981de7795
-- Command: `nimbus-lift --profile lift-profile.json --input <disc.iso>
-  --out <work>/ppc --compile --opt O2 --jobs N` (`scripts/make_core.sh`).
+- `scripts/make_core.sh` emits the Linux source with
+  `nimbus-lift --profile lift-profile.json --input <disc.iso> --out <work>/ppc --jobs N`.
+  `scripts/make_core.py` links the main and scene objects on desktop.
+  `android/make_core.sh` uses the Android NDK for the arm64 library.
+  The scheduler entry is `0x801B6E7C` and the inner wait reads
+  `-21320(r13)` at `0x801B6FC8`.
 - One module, `GYWEE9.so`: `main.dol` plus REL images lifted for the address
   the game links each at (`lift/lift-profile.json`): `wlp1.rel` at
   `0x8035CFA0` (`rel2_`) and at `0x8097CE40` (`rel2b_`), `wlp2.rel` at
@@ -54,14 +74,14 @@ repository is GPL-3.0-only unless a file says otherwise.
   320x224 EFB copy, `00AB97E0`, through texcoord 0 with a leftover 512x512
   scale).
 - The earlier live runs and pictures used local builds of EoP `main`
-  (`~/eye-of-providence-public`) as those commits landed, some with
+  as those commits landed, some with
   `ffd4dc9`, and 0.1.3 for comparisons. The launcher run on 0.1.4 and its
   pictures used the release. Which picture came from which renderer:
   README "Farm and valley gameplay". Details: README "Changes made to Eye of Providence" and `docs/STATUS.md`.
 - The host opens exactly one EoP GX window session and refuses to start
   without it.
 
-## Started from
+## Earlier port history
 
 - **Super Mario Sunshine GameCube port** (same owner, GPL-3.0-only),
   https://github.com/thebabyhippo303/SMS-GC-TNRP-RT at `bf47a12` (its newest
@@ -79,7 +99,9 @@ repository is GPL-3.0-only unless a file says otherwise.
   game, which runs AX) was written from the CC0 Super Mario Sunshine
   decompilation's CPU side and from reading that game's DSP program.
 
-## Borrowed components (copied, with notices preserved)
+## Components in the shared host
+
+The paths below are relative to the Kami-No-Shinden source tree.
 
 - **Hashi `gc-dev`** (`third_party/hashi/components/gc-dev/`): DTK ADPCM
   decoder, memory-card format/checksum/flash-id, SRAM defaults. GPL-3.0,
@@ -88,7 +110,7 @@ repository is GPL-3.0-only unless a file says otherwise.
   (Action Replay `.ini` decrypt/apply); linked but not applied by the host.
   MIT, same notice file. Its test fixtures keep their own `.license`
   sidecars.
-- **DejaVu Sans** glyphs for the IPL ROM font (`host/ipl_font_ansi.inc`,
+- **DejaVu Sans** glyphs for the IPL ROM font (`src/ipl_font_ansi.inc`,
   made by `scripts/make_ipl_font.py`): `third_party/fonts/DejaVu-LICENSE`.
   Nintendo's ROM font is not used or shipped.
 
@@ -103,18 +125,17 @@ repository is GPL-3.0-only unless a file says otherwise.
   and the Dragon Ball Z: Sagas reference map the Nimbus Lifter checks Direct
   GX against. The maps and the named result stay in the work folder.
 - **Dolphin**, run headless as the reference to compare the intro, the boot
-  block, the arena and the memory card (owner's tool mirror,
-  `tools/gc-reference/dolphin_frames.sh`). No Dolphin code is used.
+  block, the arena and the memory card. No Dolphin code is used.
 
 ## Hashi
 
-`third_party/hashi` holds Hashi components (`gc-dev`: memory card, DTK, SRAM;
+In the shared host, `third_party/hashi` holds Hashi components (`gc-dev`: memory card, DTK, SRAM;
 `gc-cheats`). Upstream, https://github.com/thebabyhippo303/hashi-lib, is now
 licensed GPL-3.0 (its `LICENSE` at `5759a7031c9cbeef36b8af0333ca1bca4ca06981`,
 copied to `third_party/hashi/LICENSE`); its source files still carry the MIT SPDX
-header they had, as the copies here do.
+header they had in the original port.
 
-## Portable host
+## Earlier portable host and build scripts
 
 The Windows loader, platform wrappers, Android surface handoff, CPU placement,
 save-state machinery and typed graphics updates were adapted from the

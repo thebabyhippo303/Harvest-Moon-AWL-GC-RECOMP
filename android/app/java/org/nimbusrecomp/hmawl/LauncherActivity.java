@@ -221,8 +221,8 @@ public class LauncherActivity extends Activity {
                 if (lines.get(i).startsWith("crash: ")) return "The game stopped: " + lines.get(i).substring(7);
             for (int i = lines.size() - 1; i >= 0 && i >= lines.size() - 40; i--) {
                 String l = lines.get(i);
-                if (l.startsWith("hm-gc: stopped after")) return "Game closed.";
-                if (l.startsWith("hm-gc: ") && !l.contains("JAudio") && !l.contains("EFB peeks")) return "The game stopped: " + l.substring("hm-gc: ".length());
+                if (l.startsWith("kami-gc: stopped after")) return "Game closed.";
+                if (l.startsWith("kami-gc: ") && !l.contains("JAudio") && !l.contains("EFB peeks")) return "The game stopped: " + l.substring("kami-gc: ".length());
             }
         } catch (Exception ignored) { }
         return "Game closed.";

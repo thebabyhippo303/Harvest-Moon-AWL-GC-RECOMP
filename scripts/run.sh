@@ -25,10 +25,18 @@ if [ -z "$DISC" ]; then
 fi
 DISC="$(python3 -I "$ROOT/scripts/hmdisc.py" import "$DISC")"
 
-HOST="$ROOT/build/hm-gc"
+HOST="${HM_HOST:-$ROOT/build/kami-gc}"
 [ -x "$HOST" ] || "$ROOT/scripts/build_host.sh"
 
-CORE="${HM_CORE:-$(ls "$WORK"/ppc/native/*.so 2>/dev/null | head -1 || true)}"
+# The GUI and the command line must select the same core, including a
+# supplied module under GYWEE9/core and a cross-platform build.
+CORE="$(python3 -IB - "$ROOT/scripts" <<'PYCORE'
+import sys
+sys.path.insert(0, sys.argv[1])
+import run
+print(run.game_core(run.work_dir(), run.hmdisc.GAME_ID) or "")
+PYCORE
+)"
 if [ -z "$CORE" ]; then
   "$ROOT/scripts/make_core.sh" "$DISC"
   CORE="$(ls "$WORK"/ppc/native/*.so | head -1)"

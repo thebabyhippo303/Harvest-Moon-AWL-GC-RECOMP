@@ -397,6 +397,11 @@ def main(argv):
     gw = work / game
     out = gw / "ppc"
     coff_pe = WINDOWS or ("mingw" in (os.environ.get("CC") or "").lower())
+    # The Linux setup script has always emitted to work/ppc. Keep that layout
+    # and reuse the same desktop linker for both it and the portable source.
+    if not coff_pe and (work / "ppc/source/build.json").is_file():
+        gw = work
+        out = work / "ppc"
     ext = ".dll" if coff_pe else ".so"
 
     if WINDOWS and not os.environ.get("CC"):
@@ -454,8 +459,15 @@ def main(argv):
     shutil.rmtree(obj_dir, ignore_errors=True)
     obj_dir.mkdir(parents=True, exist_ok=True)
 
+    def compile_flags(image):
+        flags = [f for f in image["flags"] if not (coff_pe and f == "-fPIC")]
+        flags.append(f"-{opt}")
+        if not coff_pe:
+            flags.append("-fno-semantic-interposition")
+        return flags
+
     try:
-        main_flags = [f for f in plan["flags"] if not (coff_pe and f == "-fPIC")] + [f"-{opt}"]
+        main_flags = compile_flags(plan)
         print(f"make_core: compiling main ({len(plan['units'])} units) at -{opt} ({jobs} jobs)...", flush=True)
         objs = compile_units(cc, src_dir, plan["units"], main_flags, obj_dir / "main", jobs,
                              coff_pe=coff_pe, include_roundeven=True)
@@ -467,7 +479,7 @@ def main(argv):
             prefix = img["prefix"]
             img_src = out / img["source"]
             img_plan = json.loads((img_src / "build.json").read_text(encoding="utf-8"))
-            img_flags = [f for f in img_plan["flags"] if not (coff_pe and f == "-fPIC")] + [f"-{opt}"]
+            img_flags = compile_flags(img_plan)
             print(f"make_core: compiling image {prefix} ({img['id']}, {len(img_plan['units'])} units)...", flush=True)
             img_objs = compile_units(cc, img_src, img_plan["units"], img_flags, obj_dir / prefix, jobs,
                                      coff_pe=coff_pe, include_roundeven=False)
@@ -482,7 +494,7 @@ def main(argv):
         if coff_pe:
             link_cmd += ["-Wl,--export-all-symbols", "-o", str(module), *map(str, objs)]
         else:
-            link_cmd += ["-Wl,-z,defs", "-o", str(module), *map(str, objs), "-lm"]
+            link_cmd += ["-Wl,-z,defs", "-Wl,-Bsymbolic-functions", "-o", str(module), *map(str, objs), "-lm"]
         subprocess.run(link_cmd, check=True)
     finally:
         shutil.rmtree(obj_dir, ignore_errors=True)

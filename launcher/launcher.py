@@ -205,8 +205,8 @@ def stop_lines(log_text, rc):
             return [line]
     if rc == 2:  # a loud stop: its reason is the host's last own line
         for line in reversed(lines):
-            if line.startswith("hm-gc: "):
-                return [line[len("hm-gc: "):]]
+            if line.startswith("kami-gc: "):
+                return [line[len("kami-gc: "):]]
     return lines[-3:]
 
 

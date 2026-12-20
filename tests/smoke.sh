@@ -24,8 +24,8 @@ fi
 
 LOG="$(mktemp)"
 trap 'rm -f "$LOG"' EXIT
-timeout 180 ./build/hm-gc \
-  --core "$CORE" --disc "$DISC" --eop "$EOP_LIB" \
+timeout 180 ./build/kami-gc \
+  --core "$CORE" --disc "$DISC" --eop "$EOP_LIB" --idle "$(<lift/idle.txt)" \
   --rel-image "2:0x8035CFA0:0x803C6C40:rel2_" \
   --rel-image "2:0x8097CE40:0x809E6AE0:rel2b_" \
   --rel-image "3:0x8097CE40:0x809B74A0:rel3b_" \
@@ -37,7 +37,7 @@ timeout 180 ./build/hm-gc \
 cat "$LOG"
 grep -q "stopped after $FRAMES fields" "$LOG" || { echo "smoke: frame limit not reached" >&2; exit 1; }
 # (the host's own lines only: the renderer logs harmless "... unsupported" notes, e.g. GPU timestamps)
-if grep -q "^hm-gc: .*\(no lifted function\|unmapped address\|untranslated instruction\)\|^\[di\] unsupported command\|unsupported vector stub" "$LOG"; then
+if grep -q "^kami-gc: .*\(no lifted function\|unmapped address\|untranslated instruction\)\|^\[di\] unsupported command\|unsupported vector stub" "$LOG"; then
   echo "smoke: a loud stop fired (see log above)" >&2
   exit 1
 fi

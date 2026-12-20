@@ -36,7 +36,7 @@ class LauncherTest(unittest.TestCase):
 
     def test_windows_package(self):
         app = self.work / "app"
-        host = app / "bin/hm-gc.exe"
+        host = app / "bin/kami-gc.exe"
         renderer = app / "eye-of-providence-0.1.7-windows-x86_64/bin/libsagas_live_graphics.dll"
         core = self.work / "GYWEE9/ppc/native/GYWEE9.dll"
         for item in (host, renderer, core):

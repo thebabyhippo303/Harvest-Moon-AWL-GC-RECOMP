@@ -56,15 +56,9 @@ if [ -e "$OUT" ]; then
   exit 1
 fi
 echo "make_core: lifting $DISC (Nimbus Lifter $(git -C "$LIFTER" rev-parse --short HEAD 2>/dev/null || echo local)) -> $OUT"
-(cd "$WORK" && "$LIFTER/nimbus-lift" --profile "$WORK/lift-profile.json" --input "$DISC" --out "$OUT" --compile --opt "${HM_OPT:-O2}" --jobs "${JOBS:-$(nproc)}")
+(cd "$WORK" && "$LIFTER/nimbus-lift" --profile "$WORK/lift-profile.json" --input "$DISC" --out "$OUT" --jobs "${JOBS:-$(nproc)}")
 
-python3 - "$OUT/result.json" <<'PY'
-import json, sys
-r = json.load(open(sys.argv[1]))
-assert r["status"] == "compiled", r
-print("make_core: lifted", r["metrics"]["functions"], "guest functions, module",
-      r["module"], "sha256", r["module_sha256"][:16] + "...")
-for i in r.get("images", []):
-    print("make_core: image", i["prefix"], i["id"], i.get("member"), i["metrics"]["functions"], "guest functions")
-print("make_core: one core .so at", r["module"], "inside the lift output (keep it outside the repo)")
-PY
+# Use the portable module builder for Linux as well. This keeps the native
+# flags identical across the main executable and every REL translation unit.
+export HM_WORK="$WORK"
+exec python3 -IB "$REPO_ROOT/scripts/make_core.py" "$DISC"

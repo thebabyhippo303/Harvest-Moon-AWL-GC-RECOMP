@@ -1,41 +1,23 @@
 # SPDX-License-Identifier: GPL-3.0-only
 cmake_minimum_required(VERSION 3.25)
 project(HarvestMoonAWL LANGUAGES C CXX)
+include(CTest)
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
 
-set(CMAKE_CXX_STANDARD 17)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_C_STANDARD 11)
-
-if(NOT CMAKE_BUILD_TYPE)
-  set(CMAKE_BUILD_TYPE=Release)
+# Keep the public build/kami-gc entry point and the optional disc cross-check.
+# The platform libraries, executable sources and contract tests belong to Kami.
+if(NOT KAMI_HOST_DIR)
+  set(HM_WORK "$ENV{HM_WORK}")
+  if(NOT HM_WORK)
+    set(HM_WORK "${CMAKE_CURRENT_SOURCE_DIR}/../work")
+  endif()
+  set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS scripts/kami.py)
+  execute_process(COMMAND "${Python3_EXECUTABLE}" -IB "${CMAKE_CURRENT_SOURCE_DIR}/scripts/kami.py" --work "${HM_WORK}"
+                  OUTPUT_VARIABLE KAMI_HOST_DIR OUTPUT_STRIP_TRAILING_WHITESPACE COMMAND_ERROR_IS_FATAL ANY)
 endif()
+add_subdirectory("${KAMI_HOST_DIR}" kami)
+set_target_properties(kami-gc PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
 
-add_library(hashi_gc_dev STATIC third_party/hashi/components/gc-dev/src/gc_dev.c)
-target_include_directories(hashi_gc_dev PUBLIC third_party/hashi/components/gc-dev/include)
-target_compile_options(hashi_gc_dev PRIVATE -Wall -Wextra)
-
-add_library(hashi_gc_cheats STATIC third_party/hashi/components/gc-cheats/src/gc_cheats.c)
-target_include_directories(hashi_gc_cheats PUBLIC third_party/hashi/components/gc-cheats/include)
-target_compile_options(hashi_gc_cheats PRIVATE -Wall -Wextra -Wno-unused-parameter)
-
-add_executable(hm-gc
-  host/gc_ax.cpp
-  host/gc_host.cpp
-  host/gc_disc.cpp)
-target_include_directories(hm-gc PRIVATE host)
-target_link_libraries(hm-gc PRIVATE hashi_gc_dev hashi_gc_cheats)
-if(WIN32)
-  target_link_options(hm-gc PRIVATE -static)
-else()
-  target_link_libraries(hm-gc PRIVATE dl pthread m)
-endif()
-target_compile_options(hm-gc PRIVATE -Wall -Wextra -Wno-unused-parameter -Wno-unused-function)
-
-enable_testing()
-add_executable(test_hashi_gc_dev third_party/hashi/components/gc-dev/tests/test_gc_dev.c)
-target_link_libraries(test_hashi_gc_dev PRIVATE hashi_gc_dev)
-add_test(NAME hashi_gc_dev COMMAND test_hashi_gc_dev)
-
-# Optional comparison against a local disc. No game data is needed for normal builds.
-add_executable(disc_listing EXCLUDE_FROM_ALL tests/disc_listing.cpp host/gc_disc.cpp)
-target_include_directories(disc_listing PRIVATE host)
+add_executable(disc_listing EXCLUDE_FROM_ALL tests/disc_listing.cpp)
+target_link_libraries(disc_listing PRIVATE kami_disc)
+target_compile_features(disc_listing PRIVATE cxx_std_17)

@@ -6,14 +6,16 @@
 #   * no game data or generated code in the tree
 set -euo pipefail
 cd "$(dirname "$0")/.."
+KAMI="$(python3 -IB scripts/kami.py --work "${HM_WORK:-$PWD/../work}")"
+[ ! -d host ] && [ ! -d third_party/hashi ] || { echo "gate: duplicated host source" >&2; exit 1; }
 fail=0
-check_absent() { if grep -rInE --exclude=gate.sh "$1" host tests launcher CMakeLists.txt >/dev/null 2>&1; then echo "gate: forbidden pattern found" >&2; grep -rInE --exclude=gate.sh "$1" host tests launcher CMakeLists.txt | head -5 >&2; fail=1; fi; }
+check_absent() { if grep -rInE --exclude=gate.sh "$1" "$KAMI/src" tests launcher CMakeLists.txt >/dev/null 2>&1; then echo "gate: forbidden pattern found" >&2; grep -rInE --exclude=gate.sh "$1" "$KAMI/src" tests launcher CMakeLists.txt | head -5 >&2; fail=1; fi; }
 check_absent 'dolphin|ppsspp|pcsx2|mgba|melonds'
 # The host must refuse to run without EoP.
-grep -q -- '--eop is required' host/gc_host.cpp || { echo "gate: EoP-required check missing in host" >&2; fail=1; }
+grep -q -- '--eop is required' "$KAMI/src/gc_host.cpp" || { echo "gate: EoP-required check missing in host" >&2; fail=1; }
 # No game inputs or generated artefacts tracked in the tree.
-if git ls-files | grep -qiE '\.(iso|gcm|dol|raw)$|GYWEE9\.so'; then echo "gate: game data in tree" >&2; fail=1; fi
+if git ls-files | grep -qiE '\.(iso|gcm|rvz|dol|rel|raw|so|dll|exe|apk|zip|7z)$'; then echo "gate: game data in tree" >&2; fail=1; fi
 [ -s LICENSE ] || { echo "gate: LICENSE missing" >&2; fail=1; }
-[ -f third_party/hashi/LICENSE ] || { echo "gate: Hashi license missing" >&2; fail=1; }
+[ -f "$KAMI/third_party/hashi/LICENSE" ] || { echo "gate: Hashi license missing" >&2; fail=1; }
 [ "$fail" -eq 0 ] && echo "gate: PASS"
 exit "$fail"

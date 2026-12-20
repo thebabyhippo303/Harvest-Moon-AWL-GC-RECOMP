@@ -27,6 +27,6 @@ if [ -n "$DISC" ]; then
   echo "build_all: core=$CORE"
   echo "build_all: eop=$EOP_LIB"
   echo "build_all: run it with:"
-  echo "  ./build/hm-gc --core $CORE --disc $DISC --eop $EOP_LIB"
+  printf "  EOP_LIB=%q scripts/run.sh %q\n" "$EOP_LIB" "$DISC"
 fi
-echo "build_all: host built at build/hm-gc"
+echo "build_all: host built at build/kami-gc"

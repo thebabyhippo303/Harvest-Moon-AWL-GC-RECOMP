@@ -31,7 +31,7 @@ def work_dir():
 
 def host_program():
     """The host: HM_HOST, else this checkout's build, else bin/ beside it (a Windows package)."""
-    name = "hm-gc.exe" if WINDOWS else "hm-gc"
+    name = "kami-gc.exe" if WINDOWS else "kami-gc"
     for c in (os.environ.get("HM_HOST", ""), ROOT / "build" / name, ROOT / "bin" / name):
         if c and Path(c).is_file():
             return Path(c)
