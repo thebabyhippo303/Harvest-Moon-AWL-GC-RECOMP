@@ -1,0 +1,28 @@
+{
+  "title": "Harvest Moon: A Wonderful Life",
+  "slug": "harvest-moon-a-wonderful-life-gywee9",
+  "version": "0.1.0",
+  "android_package": "org.nimbusrecomp.harvestmoonawonderfullife",
+  "games": [
+    {
+      "id": "GYWEE9",
+      "title": "Harvest Moon: A Wonderful Life",
+      "console": "gc",
+      "main_dol_sha256": "4f2fea4d578bd4001b4f6646bde55c6fb41956a422cfd72dd556a8c8bcc9b919",
+      "target_fps": 0,
+      "idle": "0x801B6FC8:-21320",
+      "lift": {
+        "folder": "lift",
+        "options": [
+          "--pipeline",
+          "chain",
+          "--opt",
+          "O2"
+        ],
+        "disc_files": [
+          "wlp2.rel"
+        ]
+      }
+    }
+  ]
+}

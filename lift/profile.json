@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "target": "gc",
+  "options": {
+    "gx_profile": "gx.json",
+    "yield_points": [
+      2149281404
+    ],
+    "images": [
+      {
+        "member": "wlp1.rel",
+        "profile": "images/rel2_.json",
+        "prefix": "rel2_"
+      },
+      {
+        "member": "wlp1.rel",
+        "profile": "images/rel2b_.json",
+        "prefix": "rel2b_"
+      },
+      {
+        "member": "wlp2.rel",
+        "profile": "images/rel3b_.json",
+        "prefix": "rel3b_"
+      }
+    ]
+  },
+  "id": "GYWEE9"
+}

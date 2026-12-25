@@ -1,12 +1,10 @@
 {
   "$schema": "https://recomp.fyi/schema/v1.json",
   "game": "Harvest Moon: A Wonderful Life",
-  "wikidata": "Q2297702",
   "system": "GameCube",
   "type": "recomp",
   "original": {
     "region": "USA",
-    "revision": "0",
     "serial": "GYWEE9"
   },
   "project": "Harvest Moon: A Wonderful Life Recomp",
@@ -21,27 +19,5 @@
     "Kami-No-Shinden",
     "Eye of Providence"
   ],
-  "approach": "Ahead-of-time PowerPC-to-C static recompilation on shared Kami-No-Shinden host and Eye of Providence Direct GX Vulkan renderer",
-  "maintainers": [
-    {
-      "name": "thebabyhippo303",
-      "link": "https://github.com/thebabyhippo303"
-    },
-    {
-      "name": "Animorph Allocations",
-      "link": "https://nimbusrecomp.org/"
-    }
-  ],
-  "links": [
-    {
-      "label": "Website",
-      "url": "https://nimbusrecomp.org/"
-    }
-  ],
-  "tags": [
-    "vulkan",
-    "direct-gx",
-    "bring-up"
-  ],
-  "notes": "Migrated onto shared Kami-No-Shinden and Eye of Providence 0.1.7. Playable through the opening and early days on the farm with working diary saves on Linux and Windows; Android support and further playthrough testing in progress. Bring your own USA Rev 0 disc."
+  "approach": "Ahead-of-time static recompilation of the game's PowerPC code to C, with a native host and a Vulkan renderer"
 }

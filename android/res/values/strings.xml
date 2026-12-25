@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name" translatable="false">Harvest Moon: A Wonderful Life</string>
+  <string name="shader_seed_digest" translatable="false" />
+  <string name="eop_version" translatable="false">v0.1.23</string>
+  <string name="kami_version" translatable="false">main @ 5edcd97</string>
+  <string-array name="game_ids" translatable="false">
+    <item>GYWEE9</item>
+  </string-array>
+  <string-array name="game_titles" translatable="false">
+    <item>Harvest Moon: A Wonderful Life</item>
+  </string-array>
+  <string-array name="game_dols" translatable="false">
+    <item>4f2fea4d578bd4001b4f6646bde55c6fb41956a422cfd72dd556a8c8bcc9b919</item>
+  </string-array>
+  <string-array name="game_rels" translatable="false">
+    <item>2:0x8035cfa0:0x803c6c40:rel2_ 2:0x8097ce40:0x809e6ae0:rel2b_ 3:0x8097ce40:0x809b74a0:rel3b_</item>
+  </string-array>
+  <string-array name="game_idles" translatable="false">
+    <item>0x801B6FC8:-21320</item>
+  </string-array>
+  <string-array name="game_shader_seeds" translatable="false">
+    <item />
+  </string-array>
+  <integer-array name="game_fps" translatable="false">
+    <item>0</item>
+  </integer-array>
+</resources>
