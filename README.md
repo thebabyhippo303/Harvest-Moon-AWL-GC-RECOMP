@@ -18,7 +18,7 @@
 
 ---
 
-> **Playability Status:** Playable from New Game through the Forget-Me-Not Valley intro, farm, farmhouse, village, and diary saves across Linux, Windows, and Android. A complete multi-year playthrough has not been finished yet.
+> **Playability Status:** Playable from New Game through the Forget-Me-Not Valley intro, farm, farmhouse, village, and diary saves across Linux, Windows, and Android. Partly playable. A complete multi-year playthrough has not been finished yet. Open issue: slight tearing randomly and infrequently in the renderer in a every small portion of the screen. 
 
 ## Built with Recomp Die Press
 
