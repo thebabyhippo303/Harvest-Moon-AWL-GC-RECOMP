@@ -168,7 +168,14 @@
   the highlighted words drawn blue in both. (With an empty card the reference
   asks to create a system file first, the loop seen here on the first boot.)
 
-## Open: colour garbage over the village field at dusk (found live, 15:27)
+## Colour garbage over the fenced field at dusk (fixed in Eye of Providence 0.1.22)
+
+The notes below are from the search on December 18 and blame the coordinate scale rule (`ffd4dc9`). That was wrong: the rule is
+right, and without it the coarse checkerboard only hid the fault. The causes, found on December 24, are described under
+"See-through buildings, night colours and bodies" at the end of this file.
+
+### The search on December 18 (found live, 15:27)
+
 
 - Diary 2, into the village, by the log house with the doghouse: from about
   7 PM the fenced field fills with blocks of colourful garbage
@@ -211,7 +218,7 @@
   it only when its dirty state says so), or seen by the renderer at a
   different point in the command stream than the hardware sees it. Compare
   with the reference's behaviour at this spot before changing the rule.
-- **Hold `ffd4dc9` out of any release until this is understood.**
+- `ffd4dc9` was held out of the releases up to 0.1.21 because of this. It is back in 0.1.22.
 
 ## Leads (not yet checked)
 
@@ -302,3 +309,21 @@ New Game created an independent memory card. F5 saved field 6187 on the
 beach. After advancing the dialogue, F7 restored that field and the
 earlier line. The farm tour reached the barn and tool shed. The process
 then received a termination signal before the in-game diary check.
+
+## See-through buildings, night colours and bodies, December 24, 2026
+
+Three faults found and fixed. The first two are in Eye of Providence 0.1.22, the third in Nimbus Lifter `66c75eb`.
+
+- **Checkerboard:** a building between the camera and the player fades through a 16x16 mask whose coordinate scale the game sets by
+  hand to 640x448. The renderer now uses the scale registers for every texture coordinate, so the mask repeats every 16 pixels.
+- **Wrong colours on buildings, doors and lit windows from about 7 PM:** the game preloads the lit windows into texture memory and
+  draws them between ordinary textures. (1) Going back to the ordinary texture at the same address changes only `TX_SETIMAGE1`; the
+  renderer did not bind the map again and read the big building texture in the window's format. (2) Copies of preloaded textures
+  were thrown away after 64 more, before the draws that use them had been decoded, so a window could show another texture.
+- **Stretched bodies** with cores lifted between December 21 and 24: the fast path for paired singles lost the minus sign of
+  `ps_nmadd`. `PSMTXInverse` returned its translation with the wrong sign, so the rest pose was added instead of taken off. Each of the
+  394 rewritten functions was run against its original form: only this one differed.
+
+Checked live from a fresh start with a new lift (Nimbus Lifter `66c75eb`) and the released Eye of Providence 0.1.22: farm by day, the
+barn, the silo and the stone house between camera and player, forest, spring and river, dialogs, menu and map, and the fenced field
+behind the barn from 6:26 to 7:19 PM, where the colours were wrong before (`docs/screenshots/barn-at-dusk.png`).

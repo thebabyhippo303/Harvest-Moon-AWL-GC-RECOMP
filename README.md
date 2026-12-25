@@ -145,8 +145,8 @@ Eye of Providence keyboard defaults (rebindable in `F1 → Controls`; controller
 **Playable from boot through the intro to the first days on the farm, natively.** Verified live in the EoP window on Linux (laptop): title screen, beach opening, farm tour, puppy naming, cow, Takakura's valley tour and neighbours, first morning in control, barn interior, river path/bridge, sleeping & bedside save, farmhouse TV, and see-through fade. Diary saves load back via Continue and in Dolphin (used as reference). AX audio plays (`~-18 dB` mean signal). Recorded routes replay to `26,000` video fields with no loud stop.
 
 **Open or not yet verified:**
-- With EoP `0.1.4`, the see-through fade shows a coarse 40-pixel checker (`ffd4dc9` fixed it but put colour garbage over the village fenced field from ~7 PM, so it remains reverted).
-- Village field at dusk has not been rechecked on `0.1.4` / `0.1.7`.
+- The see-through fade and the colours of buildings and lit windows after 7 PM are right since EoP `0.1.22`. Up to `0.1.21` the fade is a coarse checkerboard and buildings can show other textures at night ([`docs/STATUS.md`](docs/STATUS.md)).
+- Lift with Nimbus Lifter `66c75eb` or newer: cores lifted between `bd8f7e0` and `3afce85` stretch the bodies.
 - Older version 1 states can scramble the clock digits after a fresh start.
   Load the diary through Continue and make a new F5 save. Version 2 retains
   preloaded texture memory. A farm save made on Linux at 2:03 PM restored
@@ -253,7 +253,7 @@ All renderer changes were committed upstream in [Eye of Providence](https://gith
 
 - **`8d5b4ef` & `09f3cde` (released in `0.1.4`):** 1 MiB TMEM preload modeling so streamed font rows render cleanly instead of reading overwritten RAM.
 - **`b6b670d` (released in `0.1.4`):** NaN light attenuation fix (`0/0` when all light terms are zero).
-- **`ffd4dc9` (reverted on `main` as `2ed54ae`, unreleased):** Hand-set texcoord scale fixed the farm see-through fade (`16×16` mask at `640×448`) but broke a dusk village field draw (`320×224` EFB copy sampled with stale `512×512` scale). Held out until fixed generally.
+- **`d788f3f` & `ea28048` (released in `0.1.22`):** a texture coordinate counts in the texels its scale register says (the see-through fade's `16×16` mask at `640×448`), and preloaded textures: a map follows its texture-memory registers, and a draw keeps the texels it was made with (building and window colours at night).
 
 Setup uses **Eye of Providence `0.1.7`** on desktop.
 
