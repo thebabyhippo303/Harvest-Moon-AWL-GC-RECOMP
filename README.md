@@ -7,11 +7,11 @@
 **Native static recompilation of *Harvest Moon: A Wonderful Life* (GameCube, USA · `GYWEE9`) for Linux x86-64, Windows x64, and Android arm64**
 
 [![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-blue.svg)](LICENSE)
-[![Release: v.0.1.0](https://img.shields.io/badge/Release-v.0.1.0%20(Linux%20%2B%20Windows%20%2B%20Android)-brightgreen)](https://github.com/thebabyhippo303/Harvest-Moon-AWL-GC-RECOMP/releases/tag/v.0.1.0)
+[![Release: v0.1.1](https://img.shields.io/badge/Release-v0.1.1%20(Linux%20%2B%20Windows%20%2B%20Android)-brightgreen)](https://github.com/thebabyhippo303/Harvest-Moon-AWL-GC-RECOMP/releases/tag/v0.1.1)
 [![Platform](https://img.shields.io/badge/platform-Linux%20x86--64%20%7C%20Windows%20x64%20%7C%20Android%20arm64-2f81f7.svg)](#quick-start)
 [![Host: Kami-No-Shinden](https://img.shields.io/badge/host-Kami--No--Shinden%205edcd97-8957e5.svg)](https://github.com/thebabyhippo303/Kami-No-Shinden)
 [![Lifter: Nimbus Lifter](https://img.shields.io/badge/lifter-Nimbus%20Lifter%2066c75eb-d29922.svg)](https://github.com/thebabyhippo303/Nimbus-Lifter)
-[![Renderer: Eye of Providence](https://img.shields.io/badge/renderer-Eye%20of%20Providence%20v0.1.23-0e8a16.svg)](https://github.com/thebabyhippo303/eye-of-providence)
+[![Renderer: Eye of Providence](https://img.shields.io/badge/renderer-Eye%20of%20Providence%20v0.1.24-0e8a16.svg)](https://github.com/thebabyhippo303/eye-of-providence)
 [![Visit nimbusrecomp.org](https://img.shields.io/badge/web-nimbusrecomp.org-ff69b4.svg)](https://nimbusrecomp.org)
 
 </div>
@@ -20,16 +20,16 @@
 
 > **Playability Status:** Playable from New Game through the Forget-Me-Not Valley intro, farm, farmhouse, village, and diary saves across Linux, Windows, and Android. Partly playable. A complete multi-year playthrough has not been finished yet. Open issue: slight tearing randomly and infrequently in the renderer in a every small portion of the screen. Needs work.
 
-## Built with Recomp Die Press
+## Standalone Single-File Releases
 
-This standalone release was produced with **Recomp Die Press**, TNRP's streamlined single-file port packaging system for **Linux x86-64 (`.run`)**, **Windows x64 (`.exe`)**, and **Android arm64 (`.apk`)**.
+This standalone release was built as a streamlined single-file port packaging system for **Linux x86-64 (`.run`)**, **Windows x64 (`.exe`)**, and **Android arm64 (`.apk`)**.
 
 - **More efficient & lightweight:** each game ships as one self-contained standalone launcher instead of a full multi-console hub, with direct intake for `.iso`, `.gcm`, `.nkit.iso`, `.rvz`, `.wia`, `.ciso`, `.gcz`, `.zip`, `.7z`, and `.rar` discs.
 - **Pre-built Aurora shader warmup:** ships with a verified initial Aurora shader pipeline table (`initial_pipeline_cache.db`, **114 pipelines**) precompiled at startup so shaders warm up before gameplay begins, while any unseen shaders still compile seamlessly on demand.
-- **Same-day upgrades across every port:** because every Recomp Die Press title shares the same pipeline, once shader tooling or any new host, renderer, or launcher feature is integrated, **all Recomp Die Press ports can be re-pressed in a single day** so every game receives the update together.
+- **Same-day upgrades across every port:** because every title shares the same open packaging pipeline, once shader tooling or any new host, renderer, or launcher feature is integrated, **all ports can be updated together quickly** so every game receives the update together.
 
-**Ports built with Recomp Die Press:**
-[Beyblade VForce: Super Tournament Battle](https://github.com/thebabyhippo303/BeyBlade-VForce-GameCube-Recomp) (`GBTE70`) · [Darkened Skye](https://github.com/thebabyhippo303/Darkened-Sky-Recomp-Bring-Up) (`GDQE7L`) · [Finding Nemo](https://github.com/thebabyhippo303/Finding-Nemo-Recomp-Bringup) (`GNEE78`) · [Disney-Pixar Cars](https://github.com/thebabyhippo303/Cars-Recomp-GC-Bringup) (`GKJE78`) · [Hello Kitty Roller Rescue](https://github.com/thebabyhippo303/Hello-Kitty-Roller-Rescue-GC-Recomp) (`GH6EAF`) · [TMNT 3: Mutant Nightmare](https://github.com/thebabyhippo303/TMNT3-GC-RECOMP) (`G3QEA4`) · [Samurai Jack: The Shadow of Aku](https://github.com/thebabyhippo303/Samurai-Jack-The-Shadow-of-Aku-GC-Recomp) (`GJCE8P`) · [BIONICLE Heroes](https://github.com/thebabyhippo303/Bionicle-heros-recomp) (`GVHE4F`) · [Power Rangers: Dino Thunder](https://github.com/thebabyhippo303/Power-Rangers-Dino-Thunder-Recomp) (`GRUE78`) · [BIONICLE](https://github.com/thebabyhippo303/Bionicle-GC-Recomp) (`GVOE69`) · [Teenage Mutant Ninja Turtles (2003)](https://github.com/thebabyhippo303/TMNT-GC-RECOMP) (`GTFEA4`) · [Battalion Wars](https://github.com/thebabyhippo303/Batallion-Wars-recomp) (`G8WE01`) · [Army Men: RTS](https://github.com/thebabyhippo303/Army-Men-RTS-Recomp-) (`GARE5H`) · [Godzilla: Destroy All Monsters Melee](https://github.com/thebabyhippo303/Godzilla-KOAM-GC-Recomp) (`GZDE70`) · [Harvest Moon: A Wonderful Life](https://github.com/thebabyhippo303/Harvest-Moon-AWL-GC-RECOMP) (`GYWEE9`) · [Dragon Ball Z: Sagas, Budokai & Budokai 2](https://github.com/thebabyhippo303/SAGAS-BK-BK2-RECOMP-Rebuilt-on-the-new-Dev-Stack-to-feed-the-other-ports-made-with-it-) (`GZEE70`/`GD7E70`/`GZ3E70`) · **[TNRP GameCube Vault](https://github.com/thebabyhippo303/TNRP-GameCube-Vault)**
+**Related standalone GameCube ports:**
+[Beyblade VForce: Super Tournament Battle](https://github.com/thebabyhippo303/BeyBlade-VForce-GameCube-Recomp) (`GBTE70`) · [Darkened Skye](https://github.com/thebabyhippo303/Darkened-Sky-Recomp) (`GDQE7L`) · [Finding Nemo](https://github.com/thebabyhippo303/Finding-Nemo-Recomp) (`GNEE78`) · [Disney-Pixar Cars](https://github.com/thebabyhippo303/Cars-Recomp-GC-Bringup) (`GKJE78`) · [Hello Kitty Roller Rescue](https://github.com/thebabyhippo303/Hello-Kitty-Roller-Rescue-GC-Recomp) (`GH6EAF`) · [TMNT 3: Mutant Nightmare](https://github.com/thebabyhippo303/TMNT3-GC-RECOMP) (`G3QEA4`) · [Samurai Jack: The Shadow of Aku](https://github.com/thebabyhippo303/Samurai-Jack-The-Shadow-of-Aku-GC-Recomp) (`GJCE8P`) · [BIONICLE Heroes](https://github.com/thebabyhippo303/Bionicle-heros-recomp) (`GVHE4F`) · [Power Rangers: Dino Thunder](https://github.com/thebabyhippo303/Power-Rangers-Dino-Thunder-Recomp) (`GRUE78`) · [BIONICLE](https://github.com/thebabyhippo303/Bionicle-GC-Recomp) (`GVOE69`) · [Teenage Mutant Ninja Turtles (2003)](https://github.com/thebabyhippo303/TMNT-GC-RECOMP) (`GTFEA4`) · [Battalion Wars](https://github.com/thebabyhippo303/Batallion-Wars-recomp) (`G8WE01`) · [Army Men: RTS](https://github.com/thebabyhippo303/Army-Men-RTS-Recomp-) (`GARE5H`) · [Godzilla: Destroy All Monsters Melee](https://github.com/thebabyhippo303/Godzilla-KOAM-GC-Recomp) (`GZDE70`) · [Harvest Moon: A Wonderful Life](https://github.com/thebabyhippo303/Harvest-Moon-AWL-GC-RECOMP) (`GYWEE9`) · [Dragon Ball Z: Sagas, Budokai & Budokai 2](https://github.com/thebabyhippo303/SAGAS-BK-BK2-RECOMP-Rebuilt-on-the-new-Dev-Stack-to-feed-the-other-ports-made-with-it-) (`GZEE70`/`GD7E70`/`GZ3E70`) · **[TNRP GameCube Vault](https://github.com/thebabyhippo303/TNRP-GameCube-Vault)**
 
 ---
 
@@ -37,31 +37,40 @@ A native static-recompilation port of **Harvest Moon: A Wonderful Life** (GameCu
 
 > **No game code or assets are in this repository or in any release.** You must supply your own legally dumped disc of the USA release (`GYWEE9`). The launcher checks the game ID and `main.dol` SHA-256 (`4f2fea4d…b919`) before launching.
 
-[Quick Start](#quick-start) · [What's in v.0.1.0](#whats-in-v010) · [Controls & Hotkeys](#controls--hotkeys) · [Building from Source](#building-from-source) · [License & Provenance](#license--provenance)
+[Quick Start](#quick-start) · [What's in v0.1.1](#whats-in-v011) · [Controls & Hotkeys](#controls--hotkeys) · [Building from Source](#building-from-source) · [License & Provenance](#license--provenance)
 
 ---
 
 ## Quick Start
 
-### Prebuilt Launchers ([`v.0.1.0` on Releases](https://github.com/thebabyhippo303/Harvest-Moon-AWL-GC-RECOMP/releases/tag/v.0.1.0))
+### Prebuilt Launchers ([`v0.1.1` on Releases](https://github.com/thebabyhippo303/Harvest-Moon-AWL-GC-RECOMP/releases/tag/v0.1.1))
 
 Download the standalone launcher for your platform, open it, pick your legally dumped USA `GYWEE9` disc, and press **Play** — no coding or build toolchain required.
 
-| Platform | Download (`v.0.1.0`) | Size | How to run |
+| Platform | Download (`v0.1.1`) | Size | How to run |
 | :--- | :--- | ---: | :--- |
-| **Linux x86-64** | [`harvest-moon-a-wonderful-life-gywee9-linux-x86_64.run`](https://github.com/thebabyhippo303/Harvest-Moon-AWL-GC-RECOMP/releases/download/v.0.1.0/harvest-moon-a-wonderful-life-gywee9-linux-x86_64.run) | 116.3 MiB | `chmod +x harvest-moon-a-wonderful-life-gywee9-linux-x86_64.run && ./harvest-moon-a-wonderful-life-gywee9-linux-x86_64.run` |
-| **Windows x64** | [`harvest-moon-a-wonderful-life-gywee9-windows-x86_64.exe`](https://github.com/thebabyhippo303/Harvest-Moon-AWL-GC-RECOMP/releases/download/v.0.1.0/harvest-moon-a-wonderful-life-gywee9-windows-x86_64.exe) | 99.1 MiB | Double-click to launch |
-| **Android arm64** | [`harvest-moon-a-wonderful-life-gywee9-android-arm64.apk`](https://github.com/thebabyhippo303/Harvest-Moon-AWL-GC-RECOMP/releases/download/v.0.1.0/harvest-moon-a-wonderful-life-gywee9-android-arm64.apk) | 102.7 MiB | Install APK, choose your disc, and tap **Play** |
-| **Checksums** | [`SHA256SUMS`](https://github.com/thebabyhippo303/Harvest-Moon-AWL-GC-RECOMP/releases/download/v.0.1.0/SHA256SUMS) | — | Verify download integrity |
+| **Linux x86-64** | [`harvest-moon-a-wonderful-life-gywee9-linux-x86_64.run`](https://github.com/thebabyhippo303/Harvest-Moon-AWL-GC-RECOMP/releases/download/v0.1.1/harvest-moon-a-wonderful-life-gywee9-linux-x86_64.run) | 125.2 MiB | `chmod +x harvest-moon-a-wonderful-life-gywee9-linux-x86_64.run && ./harvest-moon-a-wonderful-life-gywee9-linux-x86_64.run` |
+| **Windows x64** | [`harvest-moon-a-wonderful-life-gywee9-windows-x86_64.exe`](https://github.com/thebabyhippo303/Harvest-Moon-AWL-GC-RECOMP/releases/download/v0.1.1/harvest-moon-a-wonderful-life-gywee9-windows-x86_64.exe) | 68.9 MiB | Double-click to launch |
+| **Android arm64** | [`harvest-moon-a-wonderful-life-gywee9-android-arm64.apk`](https://github.com/thebabyhippo303/Harvest-Moon-AWL-GC-RECOMP/releases/download/v0.1.1/harvest-moon-a-wonderful-life-gywee9-android-arm64.apk) | 110.7 MiB | Install APK, choose your disc, and tap **Play** |
+| **Checksums** | [`SHA256SUMS`](https://github.com/thebabyhippo303/Harvest-Moon-AWL-GC-RECOMP/releases/download/v0.1.1/SHA256SUMS) | — | Verify download integrity |
 
 **Supported disc formats:** `.iso`, `.gcm`, `.nkit.iso`, `.rvz`, `.wia`, `.ciso`, `.gcz`, `.zip`, `.7z`, and `.rar` (including multi-part `.rar` archives on desktop).
 
 ---
 
-## What's in `v.0.1.0`
+## Real-Time AI (A.P.I.S)
+
+Eye of Providence `v0.1.24` integrates **[A.P.I.S — Asynchronous Pyramid Inference Shaders](https://github.com/thebabyhippo303/A.P.I.S-Asynchronous-Pyramid-Inference-Shaders)** for zero-stall real-time 4× texture upscaling directly on the GPU:
+
+- **APIS Scout V2.1 (4×):** lightweight embedded real-time upscaler (~380K folded FP16 parameters) tailored for handhelds, iGPUs, and everyday GPUs.
+- **APIS Worker V2 (4×):** higher-quality embedded real-time upscaler (~4.09M folded FP16 parameters) tailored for discrete GPUs.
+- **Async off-thread compute & HD-pack lock:** runs on a dedicated worker thread and secondary GPU device so gameplay holds target frame rate without stalls. Press **`F9`** (or open **`F1` → AI**) to cycle **Off → Scout V2.1 → Worker V2 → Off**. When an HD texture pack is loaded, live AI locks off automatically (`Off (HD pack loaded)`).
+- **Alpha & format accuracy:** preserves specular/matte alpha masks, dual-IA8 alpha pairing, tiled Wrap/Mirror borders, and skips streaming FMV frames cleanly. See the [A.P.I.S repository](https://github.com/thebabyhippo303/A.P.I.S-Asynchronous-Pyramid-Inference-Shaders) for architecture details, visual comparisons, the technical write-up, and Pack Forge releases.
+
+## What's in `v0.1.1`
 
 - **Three platforms out of the box:** standalone launchers for **Linux x86-64**, **Windows x64**, and **Android arm64**.
-- **Eye of Providence `v0.1.23` Vulkan rendering (1×–6×):**
+- **Eye of Providence `v0.1.24` Vulkan rendering (1×–6×):**
   - **Even see-through buildings at every internal resolution:** buildings between the camera and the player blend into smooth half-transparency above 1× without checkerboard mesh artifacts.
   - **Clean wooden text boxes on mobile GPUs:** fixes missing background specks behind dialog boxes on Adreno 650 (verified on Retroid Pocket 5 at 2× `1280×960`, 30/30 FPS).
   - **Clean night colors & 2D edges:** accurate night lighting on buildings and clean edges on repeating 2D frames and tiles.
@@ -70,12 +79,12 @@ Download the standalone launcher for your platform, open it, pick your legally d
 - **Saves, save states & HD texture packs:** GameCube Memory Card diary saves (`Kami-No-Shinden 5edcd97`), full-state save/load (`F5` / `F7` and `F1` menu), and custom HD texture pack support.
 - **Broad disc intake:** Reads uncompressed, compressed, and archived GameCube disc images directly without manual unpacking.
 
-### Release Stack (`v.0.1.0`)
+### Release Stack (`v0.1.1`)
 
 | Component | Source | Revision |
 | :--- | :--- | :--- |
 | Host | [Kami-No-Shinden](https://github.com/thebabyhippo303/Kami-No-Shinden) | `main @ 5edcd97` |
-| Renderer | [Eye of Providence](https://github.com/thebabyhippo303/eye-of-providence) | `v0.1.23` |
+| Renderer | [Eye of Providence](https://github.com/thebabyhippo303/eye-of-providence) | `v0.1.24` |
 | Translator | [Nimbus Lifter](https://github.com/thebabyhippo303/Nimbus-Lifter) | `main @ 66c75eb` |
 
 ---
