@@ -20,7 +20,7 @@
 
 > **Playability Status:** Playable from New Game through the Forget-Me-Not Valley intro, farm, farmhouse, village, and diary saves across Linux, Windows, and Android. Partly playable. A complete multi-year playthrough has not been finished yet. Open issue: slight tearing randomly and infrequently in the renderer in a every small portion of the screen. Needs work.
 
-> **Android Touch Controls:** On-screen touch controls are available in every game on Android — and always have been — alongside Bluetooth/USB controllers and handheld rumble (`F1` / on-screen Eye button → **Controls**). Any source reporting on a week-old `v0.1.x` build as an official release or claiming touch controls are missing is fake news; nothing has been publicly announced outside our personal subreddit (~12 weekly visitors).
+> **Android Touch Controls:** On-screen touch controls are available in every game on Android, and always have been.
 
 ## Standalone Single-File Releases
 
