@@ -7,11 +7,11 @@
 **Native static recompilation of *Harvest Moon: A Wonderful Life* (GameCube, USA · `GYWEE9`) for Linux x86-64, Windows x64, and Android arm64**
 
 [![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-blue.svg)](LICENSE)
-[![Release: v0.1.1](https://img.shields.io/badge/Release-v0.1.1%20(Linux%20%2B%20Windows%20%2B%20Android)-brightgreen)](https://github.com/thebabyhippo303/Harvest-Moon-AWL-GC-RECOMP/releases/tag/v0.1.1)
+[![Release: v0.1.2](https://img.shields.io/badge/Release-v0.1.2%20(Linux%20%2B%20Windows%20%2B%20Android)-brightgreen)](https://github.com/thebabyhippo303/Harvest-Moon-AWL-GC-RECOMP/releases/tag/v0.1.2)
 [![Platform](https://img.shields.io/badge/platform-Linux%20x86--64%20%7C%20Windows%20x64%20%7C%20Android%20arm64-2f81f7.svg)](#quick-start)
-[![Host: Kami-No-Shinden](https://img.shields.io/badge/host-Kami--No--Shinden%205edcd97-8957e5.svg)](https://github.com/thebabyhippo303/Kami-No-Shinden)
+[![Host: Kami-No-Shinden](https://img.shields.io/badge/host-Kami--No--Shinden%206d4b543-8957e5.svg)](https://github.com/thebabyhippo303/Kami-No-Shinden)
 [![Lifter: Nimbus Lifter](https://img.shields.io/badge/lifter-Nimbus%20Lifter%2066c75eb-d29922.svg)](https://github.com/thebabyhippo303/Nimbus-Lifter)
-[![Renderer: Eye of Providence](https://img.shields.io/badge/renderer-Eye%20of%20Providence%20v0.1.24-0e8a16.svg)](https://github.com/thebabyhippo303/eye-of-providence)
+[![Renderer: Eye of Providence](https://img.shields.io/badge/renderer-Eye%20of%20Providence%20v0.1.26-0e8a16.svg)](https://github.com/thebabyhippo303/eye-of-providence)
 [![Visit nimbusrecomp.org](https://img.shields.io/badge/web-nimbusrecomp.org-ff69b4.svg)](https://nimbusrecomp.org)
 
 </div>
@@ -37,22 +37,22 @@ A native static-recompilation port of **Harvest Moon: A Wonderful Life** (GameCu
 
 > **No game code or assets are in this repository or in any release.** You must supply your own legally dumped disc of the USA release (`GYWEE9`). The launcher checks the game ID and `main.dol` SHA-256 (`4f2fea4d…b919`) before launching.
 
-[Quick Start](#quick-start) · [What's in v0.1.1](#whats-in-v011) · [Controls & Hotkeys](#controls--hotkeys) · [Building from Source](#building-from-source) · [License & Provenance](#license--provenance)
+[Quick Start](#quick-start) · [What's in v0.1.2](#whats-in-v012) · [Controls & Hotkeys](#controls--hotkeys) · [Building from Source](#building-from-source) · [License & Provenance](#license--provenance)
 
 ---
 
 ## Quick Start
 
-### Prebuilt Launchers ([`v0.1.1` on Releases](https://github.com/thebabyhippo303/Harvest-Moon-AWL-GC-RECOMP/releases/tag/v0.1.1))
+### Prebuilt Launchers ([`v0.1.2` on Releases](https://github.com/thebabyhippo303/Harvest-Moon-AWL-GC-RECOMP/releases/tag/v0.1.2))
 
 Download the standalone launcher for your platform, open it, pick your legally dumped USA `GYWEE9` disc, and press **Play** — no coding or build toolchain required.
 
-| Platform | Download (`v0.1.1`) | Size | How to run |
+| Platform | Download (`v0.1.2`) | Size | How to run |
 | :--- | :--- | ---: | :--- |
-| **Linux x86-64** | [`harvest-moon-a-wonderful-life-gywee9-linux-x86_64.run`](https://github.com/thebabyhippo303/Harvest-Moon-AWL-GC-RECOMP/releases/download/v0.1.1/harvest-moon-a-wonderful-life-gywee9-linux-x86_64.run) | 125.2 MiB | `chmod +x harvest-moon-a-wonderful-life-gywee9-linux-x86_64.run && ./harvest-moon-a-wonderful-life-gywee9-linux-x86_64.run` |
-| **Windows x64** | [`harvest-moon-a-wonderful-life-gywee9-windows-x86_64.exe`](https://github.com/thebabyhippo303/Harvest-Moon-AWL-GC-RECOMP/releases/download/v0.1.1/harvest-moon-a-wonderful-life-gywee9-windows-x86_64.exe) | 68.9 MiB | Double-click to launch |
-| **Android arm64** | [`harvest-moon-a-wonderful-life-gywee9-android-arm64.apk`](https://github.com/thebabyhippo303/Harvest-Moon-AWL-GC-RECOMP/releases/download/v0.1.1/harvest-moon-a-wonderful-life-gywee9-android-arm64.apk) | 110.7 MiB | Install APK, choose your disc, and tap **Play** |
-| **Checksums** | [`SHA256SUMS`](https://github.com/thebabyhippo303/Harvest-Moon-AWL-GC-RECOMP/releases/download/v0.1.1/SHA256SUMS) | — | Verify download integrity |
+| **Linux x86-64** | [`harvest-moon-a-wonderful-life-gywee9-linux-x86_64.run`](https://github.com/thebabyhippo303/Harvest-Moon-AWL-GC-RECOMP/releases/download/v0.1.2/harvest-moon-a-wonderful-life-gywee9-linux-x86_64.run) | 125.1 MiB | `chmod +x harvest-moon-a-wonderful-life-gywee9-linux-x86_64.run && ./harvest-moon-a-wonderful-life-gywee9-linux-x86_64.run` |
+| **Windows x64** | [`harvest-moon-a-wonderful-life-gywee9-windows-x86_64.exe`](https://github.com/thebabyhippo303/Harvest-Moon-AWL-GC-RECOMP/releases/download/v0.1.2/harvest-moon-a-wonderful-life-gywee9-windows-x86_64.exe) | 69.1 MiB | Double-click to launch |
+| **Android arm64** | [`harvest-moon-a-wonderful-life-gywee9-android-arm64.apk`](https://github.com/thebabyhippo303/Harvest-Moon-AWL-GC-RECOMP/releases/download/v0.1.2/harvest-moon-a-wonderful-life-gywee9-android-arm64.apk) | 110.7 MiB | Install APK, choose your disc, and tap **Play** |
+| **Checksums** | [`SHA256SUMS`](https://github.com/thebabyhippo303/Harvest-Moon-AWL-GC-RECOMP/releases/download/v0.1.2/SHA256SUMS) | — | Verify download integrity |
 
 **Supported disc formats:** `.iso`, `.gcm`, `.nkit.iso`, `.rvz`, `.wia`, `.ciso`, `.gcz`, `.zip`, `.7z`, and `.rar` (including multi-part `.rar` archives on desktop).
 
@@ -60,31 +60,32 @@ Download the standalone launcher for your platform, open it, pick your legally d
 
 ## Real-Time AI (A.P.I.S)
 
-Eye of Providence `v0.1.24` integrates **[A.P.I.S — Asynchronous Pyramid Inference Shaders](https://github.com/thebabyhippo303/A.P.I.S-Asynchronous-Pyramid-Inference-Shaders)** for zero-stall real-time 4× texture upscaling directly on the GPU:
+Eye of Providence `v0.1.26` integrates **[A.P.I.S — Asynchronous Pyramid Inference Shaders](https://github.com/thebabyhippo303/A.P.I.S-Asynchronous-Pyramid-Inference-Shaders)** for zero-stall real-time 4× texture upscaling directly on the GPU:
 
 - **APIS Scout V2.1 (4×):** lightweight embedded real-time upscaler (~380K folded FP16 parameters) tailored for handhelds, iGPUs, and everyday GPUs.
 - **APIS Worker V2 (4×):** higher-quality embedded real-time upscaler (~4.09M folded FP16 parameters) tailored for discrete GPUs.
 - **Async off-thread compute & HD-pack lock:** runs on a dedicated worker thread and secondary GPU device so gameplay holds target frame rate without stalls. Press **`F9`** (or open **`F1` → AI**) to cycle **Off → Scout V2.1 → Worker V2 → Off**. When an HD texture pack is loaded, live AI locks off automatically (`Off (HD pack loaded)`).
 - **Alpha & format accuracy:** preserves specular/matte alpha masks, dual-IA8 alpha pairing, tiled Wrap/Mirror borders, and skips streaming FMV frames cleanly. See the [A.P.I.S repository](https://github.com/thebabyhippo303/A.P.I.S-Asynchronous-Pyramid-Inference-Shaders) for architecture details, visual comparisons, the technical write-up, and Pack Forge releases.
 
-## What's in `v0.1.1`
+## What's in `v0.1.2`
 
 - **Three platforms out of the box:** standalone launchers for **Linux x86-64**, **Windows x64**, and **Android arm64**.
-- **Eye of Providence `v0.1.24` Vulkan rendering (1×–6×):**
+- **Rumble:** game vibration on controllers and Android handhelds at 33% strength by default; `F1` → Controls → Rumble switches it off or changes the strength.
+- **Eye of Providence `v0.1.26` Vulkan rendering (1×–6×):**
   - **Even see-through buildings at every internal resolution:** buildings between the camera and the player blend into smooth half-transparency above 1× without checkerboard mesh artifacts.
   - **Clean wooden text boxes on mobile GPUs:** fixes missing background specks behind dialog boxes on Adreno 650 (verified on Retroid Pocket 5 at 2× `1280×960`, 30/30 FPS).
   - **Clean night colors & 2D edges:** accurate night lighting on buildings and clean edges on repeating 2D frames and tiles.
 - **Nimbus Lifter `66c75eb` paired-singles fix:** accurate skeletal math for player and NPC character models (no stretched bodies).
 - **Controller upgrades (Eye of Providence `v0.1.18+`):** Full-range smooth radial sticks, per-axis stick inversion and stick swap, 1–10 C-stick sensitivity, fixed controller rebinding, and a live dual-stick monitor in `F1 -> Controls`.
-- **Saves, save states & HD texture packs:** GameCube Memory Card diary saves (`Kami-No-Shinden 5edcd97`), full-state save/load (`F5` / `F7` and `F1` menu), and custom HD texture pack support.
+- **Saves, save states & HD texture packs:** GameCube Memory Card diary saves (`Kami-No-Shinden 6d4b543`), full-state save/load (`F5` / `F7` and `F1` menu), and custom HD texture pack support.
 - **Broad disc intake:** Reads uncompressed, compressed, and archived GameCube disc images directly without manual unpacking.
 
-### Release Stack (`v0.1.1`)
+### Release Stack (`v0.1.2`)
 
 | Component | Source | Revision |
 | :--- | :--- | :--- |
-| Host | [Kami-No-Shinden](https://github.com/thebabyhippo303/Kami-No-Shinden) | `main @ 5edcd97` |
-| Renderer | [Eye of Providence](https://github.com/thebabyhippo303/eye-of-providence) | `v0.1.24` |
+| Host | [Kami-No-Shinden](https://github.com/thebabyhippo303/Kami-No-Shinden) | `main @ 6d4b543` |
+| Renderer | [Eye of Providence](https://github.com/thebabyhippo303/eye-of-providence) | `v0.1.26` |
 | Translator | [Nimbus Lifter](https://github.com/thebabyhippo303/Nimbus-Lifter) | `main @ 66c75eb` |
 
 ---

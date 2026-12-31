@@ -6,13 +6,13 @@
 
 `build.py` checks the game ID and `main.dol` before it uses a disc.
 
-## Finished programs, version 0.1.1
+## Finished programs, version 0.1.2
 
 | System | File | SHA-256 |
 | :--- | :--- | :--- |
-| Linux x86-64 | `harvest-moon-a-wonderful-life-gywee9-linux-x86_64.run` | `44d6fcaff4bf63f45e663048e45c0e20d9ed3781eb1e9b040b12401c73191a4d` |
-| Windows x64 | `harvest-moon-a-wonderful-life-gywee9-windows-x86_64.exe` | `f10262aa0edf825fc97f376b5c6c0db5bcbf53276de1d0b4357f9c118dbfb79b` |
-| Android arm64 | `harvest-moon-a-wonderful-life-gywee9-android-arm64.apk` | `a0a737e9e2e614b5acd020debd47817c6c77c57ab2fef92d2c1ccfff38636b9c` |
+| Linux x86-64 | `harvest-moon-a-wonderful-life-gywee9-linux-x86_64.run` | `c10c4e6c705da84e5d8873211726f85e79f1e4ee0e21ac87cb811f54e6d34de5` |
+| Windows x64 | `harvest-moon-a-wonderful-life-gywee9-windows-x86_64.exe` | `47573a547b7536799878b51a1af6f66849a629e7162eb845b8445fa7e5dc70b6` |
+| Android arm64 | `harvest-moon-a-wonderful-life-gywee9-android-arm64.apk` | `b1c7cf721c7ad69e20f7bb3a4862f3dfbee6914e766fc717cd15ca5b8aaf2b58` |
 
 These record how the programs were made. They don't say how far the game has been played.
 
@@ -20,8 +20,8 @@ These record how the programs were made. They don't say how far the game has bee
 
 | Part | Source | Revision |
 | :--- | :--- | :--- |
-| Host | https://github.com/thebabyhippo303/Kami-No-Shinden | `5edcd97a8040bb4d02544514998df20b15785244` |
-| Renderer | https://github.com/thebabyhippo303/eye-of-providence | `v0.1.24` |
+| Host | https://github.com/thebabyhippo303/Kami-No-Shinden | `6d4b5437bf5b5f779dc0931b54af9e8170af176b` |
+| Renderer | https://github.com/thebabyhippo303/eye-of-providence | `v0.1.26` |
 | Lifter | https://github.com/thebabyhippo303/Nimbus-Lifter | `66c75eb4c045be1be1324e05ce33ac24fa9ce8c0` |
 | SDL 3.4.10 | https://github.com/libsdl-org/SDL | `12b34280415ec8418c864408b93d008a20a6530687ee613d60bfbd20411f2785` (archive SHA-256) |
 
